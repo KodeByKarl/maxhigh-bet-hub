@@ -1,0 +1,687 @@
+{
+ "monarch-meadow": {
+  "p": "mm",
+  "cls": "MeadowConsole",
+  "name": "Monarch Meadow",
+  "t1": "Monarch",
+  "t2": "Meadow",
+  "tagline": "WINGS IN THE WILDFLOWERS",
+  "board": [
+   5,
+   6
+  ],
+  "pal": [
+   "#FB923C",
+   "#9A3412",
+   "#FED7AA",
+   "#1F0B03"
+  ],
+  "rim": "#FDE68A",
+  "shape": "circle",
+  "chip": 999,
+  "step": 999,
+  "frame": {
+   "w": 3,
+   "style": "double",
+   "r": 22
+  },
+  "font": "serif",
+  "italic": true,
+  "spinIcon": "Flower2",
+  "bonusIcon": "Crown",
+  "look": "royal garden, botanical gold, round petal controls",
+  "cssName": "meadow-layout.css",
+  "port": 19133
+ },
+ "monsoon-grove": {
+  "p": "mg",
+  "cls": "MonsoonConsole",
+  "name": "Monsoon Grove",
+  "t1": "Monsoon",
+  "t2": "Grove",
+  "tagline": "RAIN ON THE CANOPY",
+  "board": [
+   6,
+   4
+  ],
+  "pal": [
+   "#2DD4BF",
+   "#115E59",
+   "#99F6E4",
+   "#03201C"
+  ],
+  "rim": "#BEF264",
+  "shape": "arch",
+  "chip": 16,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 20
+  },
+  "font": "round",
+  "spinIcon": "CloudRain",
+  "bonusIcon": "Leaf",
+  "look": "tropical rain, lush foliage, rounded leaf plates",
+  "cssName": "monsoon-layout.css",
+  "port": 19134
+ },
+ "moonwell-mysteries": {
+  "p": "mw",
+  "cls": "MoonwellConsole",
+  "name": "Moonwell Mysteries",
+  "t1": "Moonwell",
+  "t2": "Mysteries",
+  "tagline": "SILVER LIGHT, DEEP WATER",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#CBD5E1",
+   "#475569",
+   "#E2E8F0",
+   "#0B1120"
+  ],
+  "rim": "#F8FAFC",
+  "shape": "circle",
+  "chip": 999,
+  "step": 999,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 28
+  },
+  "font": "serif",
+  "track": "0.14em",
+  "spinIcon": "Moon",
+  "bonusIcon": "Sparkles",
+  "look": "moonlit silver well, round lunar buttons",
+  "cssName": "moonwell-layout.css",
+  "port": 19135
+ },
+ "nebula-nomads": {
+  "p": "nn",
+  "cls": "NebulaConsole",
+  "name": "Nebula Nomads",
+  "t1": "Nebula",
+  "t2": "Nomads",
+  "tagline": "WANDER THE DEEP VOID",
+  "board": [
+   6,
+   6
+  ],
+  "pal": [
+   "#E879F9",
+   "#701A75",
+   "#F5D0FE",
+   "#1A0520"
+  ],
+  "rim": "#67E8F9",
+  "shape": "hex",
+  "chip": 10,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 14
+  },
+  "font": "round",
+  "track": "0.16em",
+  "spinIcon": "Orbit",
+  "bonusIcon": "Star",
+  "look": "deep-space magenta, hex star-drive spin",
+  "cssName": "nebula-layout.css",
+  "port": 19136
+ },
+ "northwind-narwhal": {
+  "p": "nw",
+  "cls": "NarwhalConsole",
+  "name": "Northwind Narwhal",
+  "t1": "Northwind",
+  "t2": "Narwhal",
+  "tagline": "ARCTIC TIDES",
+  "board": [
+   7,
+   4
+  ],
+  "pal": [
+   "#38BDF8",
+   "#075985",
+   "#7DD3FC",
+   "#04121C"
+  ],
+  "rim": "#E0F2FE",
+  "shape": "shield",
+  "chip": 12,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 16
+  },
+  "font": "round",
+  "spinIcon": "Waves",
+  "bonusIcon": "Anchor",
+  "look": "arctic ocean, frost, nautical shield spin",
+  "cssName": "narwhal-layout.css",
+  "port": 19137
+ },
+ "obsidian-oracle": {
+  "p": "oo",
+  "cls": "OracleConsole",
+  "name": "Obsidian Oracle",
+  "t1": "Obsidian",
+  "t2": "Oracle",
+  "tagline": "FATE IN BLACK GLASS",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#C084FC",
+   "#581C87",
+   "#E9D5FF",
+   "#12051F"
+  ],
+  "rim": "#F0ABFC",
+  "shape": "gem",
+  "chip": 4,
+  "frame": {
+   "w": 2,
+   "style": "ridge",
+   "r": 6
+  },
+  "font": "serif",
+  "track": "0.18em",
+  "spinIcon": "Eye",
+  "bonusIcon": "Gem",
+  "look": "volcanic glass, arcane violet, faceted gem spin",
+  "cssName": "oracle-layout.css",
+  "port": 19138
+ },
+ "orchid-oasis": {
+  "p": "oc",
+  "cls": "OrchidConsole",
+  "name": "Orchid Oasis",
+  "t1": "Orchid",
+  "t2": "Oasis",
+  "tagline": "BLOOMS BY STILL WATER",
+  "board": [
+   6,
+   5
+  ],
+  "pal": [
+   "#E879F9",
+   "#86198F",
+   "#F5D0FE",
+   "#1E0622"
+  ],
+  "rim": "#FBCFE8",
+  "shape": "squircle",
+  "chip": 18,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 26
+  },
+  "font": "round",
+  "spinIcon": "Flower",
+  "bonusIcon": "Droplets",
+  "look": "exotic orchid petals, soft rounded plates",
+  "cssName": "orchid-layout.css",
+  "port": 19139
+ },
+ "persian-peacock": {
+  "p": "pp",
+  "cls": "PeacockConsole",
+  "name": "Persian Peacock",
+  "t1": "Persian",
+  "t2": "Peacock",
+  "tagline": "JEWELS OF THE PALACE",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#14B8A6",
+   "#134E4A",
+   "#5EEAD4",
+   "#031716"
+  ],
+  "rim": "#FCD34D",
+  "shape": "arch",
+  "chip": 10,
+  "frame": {
+   "w": 3,
+   "style": "double",
+   "r": 16
+  },
+  "font": "display",
+  "spinIcon": "Feather",
+  "bonusIcon": "Gem",
+  "look": "ornate palace arch, jewel teal and gold",
+  "cssName": "peacock-layout.css",
+  "port": 19140
+ },
+ "polar-prism": {
+  "p": "pr",
+  "cls": "PrismConsole",
+  "name": "Polar Prism",
+  "t1": "Polar",
+  "t2": "Prism",
+  "tagline": "LIGHT BENT THROUGH ICE",
+  "board": [
+   6,
+   6
+  ],
+  "pal": [
+   "#A5F3FC",
+   "#0E7490",
+   "#CFFAFE",
+   "#04161B"
+  ],
+  "rim": "#F0ABFC",
+  "shape": "vhex",
+  "chip": 8,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 10
+  },
+  "font": "round",
+  "track": "0.14em",
+  "spinIcon": "Diamond",
+  "bonusIcon": "Snowflake",
+  "look": "crystalline ice, refracted aurora rim",
+  "cssName": "prism-layout.css",
+  "port": 19141
+ },
+ "potion-parlor": {
+  "p": "pz",
+  "cls": "ParlorConsole",
+  "name": "Potion Parlor",
+  "t1": "Potion",
+  "t2": "Parlor",
+  "tagline": "BREW BRIGHT, BREW BOLD",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#F472B6",
+   "#9D174D",
+   "#FBCFE8",
+   "#22071A"
+  ],
+  "rim": "#A7F3D0",
+  "shape": "flask",
+  "chip": 14,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 22
+  },
+  "font": "round",
+  "spinIcon": "FlaskConical",
+  "bonusIcon": "Sparkles",
+  "look": "enchanted glass, flask-shaped spin",
+  "cssName": "parlor-layout.css",
+  "port": 19142
+ },
+ "rocket-rendezvous": {
+  "p": "rv",
+  "cls": "RocketConsole",
+  "name": "Rocket Rendezvous",
+  "t1": "Rocket",
+  "t2": "Rendezvous",
+  "tagline": "RETRO LAUNCH WINDOW",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#F43F5E",
+   "#881337",
+   "#FDA4AF",
+   "#1F050B"
+  ],
+  "rim": "#67E8F9",
+  "shape": "pent",
+  "chip": 6,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 12
+  },
+  "font": "mono",
+  "track": "0.12em",
+  "spinIcon": "Rocket",
+  "bonusIcon": "Star",
+  "look": "retro-futuristic neon, rocket-nose spin",
+  "cssName": "rocket-layout.css",
+  "port": 19143
+ },
+ "salamander-sun": {
+  "p": "ss",
+  "cls": "SalamanderConsole",
+  "name": "Salamander Sun",
+  "t1": "Salamander",
+  "t2": "Sun",
+  "tagline": "WARM GOLD, LIVING FIRE",
+  "board": [
+   6,
+   4
+  ],
+  "pal": [
+   "#FACC15",
+   "#CA8A04",
+   "#FEF08A",
+   "#1F1503"
+  ],
+  "rim": "#FB923C",
+  "shape": "hex",
+  "chip": 12,
+  "frame": {
+   "w": 3,
+   "style": "solid",
+   "r": 18
+  },
+  "font": "display",
+  "spinIcon": "Sun",
+  "bonusIcon": "Flame",
+  "look": "solar fire and gold, hex sun disc",
+  "cssName": "salamander-layout.css",
+  "port": 19144
+ },
+ "saturn-rings": {
+  "p": "sn",
+  "cls": "SaturnConsole",
+  "name": "Saturn Rings",
+  "t1": "Saturn",
+  "t2": "Rings",
+  "tagline": "CELESTIAL ELEGANCE",
+  "board": [
+   7,
+   4
+  ],
+  "pal": [
+   "#EAB308",
+   "#713F12",
+   "#FEF08A",
+   "#161004"
+  ],
+  "rim": "#FDE68A",
+  "shape": "circle",
+  "chip": 999,
+  "step": 999,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 30
+  },
+  "font": "serif",
+  "track": "0.16em",
+  "spinIcon": "Orbit",
+  "bonusIcon": "Star",
+  "look": "planetary ring orbit, round gold buttons",
+  "cssName": "saturn-layout.css",
+  "port": 19145
+ },
+ "shogun-sakura": {
+  "p": "sk",
+  "cls": "ShogunConsole",
+  "name": "Shogun Sakura",
+  "t1": "Shogun",
+  "t2": "Sakura",
+  "tagline": "BLOSSOMS AND BLADES",
+  "board": [
+   6,
+   5
+  ],
+  "pal": [
+   "#FB7185",
+   "#881337",
+   "#FECDD3",
+   "#200510"
+  ],
+  "rim": "#FDE68A",
+  "shape": "seal",
+  "chip": 3,
+  "frame": {
+   "w": 3,
+   "style": "double",
+   "r": 4
+  },
+  "font": "display",
+  "spinIcon": "Swords",
+  "bonusIcon": "Flower",
+  "look": "feudal lacquer, hanko seal spin",
+  "cssName": "shogun-layout.css",
+  "port": 19146
+ },
+ "snowglobe-sorcery": {
+  "p": "sg",
+  "cls": "SnowglobeConsole",
+  "name": "Snowglobe Sorcery",
+  "t1": "Snowglobe",
+  "t2": "Sorcery",
+  "tagline": "WINTER IN A GLASS",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#E0E7FF",
+   "#6366F1",
+   "#C7D2FE",
+   "#0D0F24"
+  ],
+  "rim": "#FFFFFF",
+  "shape": "circle",
+  "chip": 20,
+  "step": 999,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 34
+  },
+  "font": "round",
+  "spinIcon": "Snowflake",
+  "bonusIcon": "Gift",
+  "look": "crystal glass globe, enchanted snow",
+  "cssName": "snowglobe-layout.css",
+  "port": 19147
+ },
+ "stag-spirit-glade": {
+  "p": "sd",
+  "cls": "StagConsole",
+  "name": "Stag Spirit Glade",
+  "t1": "Stag Spirit",
+  "t2": "Glade",
+  "tagline": "EMERALD HEART OF THE WOOD",
+  "board": [
+   6,
+   5
+  ],
+  "pal": [
+   "#4ADE80",
+   "#14532D",
+   "#BBF7D0",
+   "#03140A"
+  ],
+  "rim": "#FDE68A",
+  "shape": "shield",
+  "chip": 12,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 14
+  },
+  "font": "serif",
+  "spinIcon": "TreePine",
+  "bonusIcon": "Leaf",
+  "look": "mystic forest emerald, antler shield spin",
+  "cssName": "stag-layout.css",
+  "port": 19148
+ },
+ "steamforge-express": {
+  "p": "se",
+  "cls": "SteamforgeConsole",
+  "name": "Steamforge Express",
+  "t1": "Steamforge",
+  "t2": "Express",
+  "tagline": "ALL ABOARD THE BRASS LINE",
+  "board": [
+   7,
+   4
+  ],
+  "pal": [
+   "#FB923C",
+   "#9A3412",
+   "#FED7AA",
+   "#1C0B03"
+  ],
+  "rim": "#FCD34D",
+  "shape": "oct",
+  "chip": 6,
+  "frame": {
+   "w": 3,
+   "style": "ridge",
+   "r": 8
+  },
+  "font": "impact",
+  "spinIcon": "TrainFront",
+  "bonusIcon": "Cog",
+  "look": "industrial brass, riveted plates, boiler-gauge spin",
+  "cssName": "steamforge-layout.css",
+  "port": 19149
+ },
+ "tarot-twilight": {
+  "p": "tt",
+  "cls": "TarotConsole",
+  "name": "Tarot Twilight",
+  "t1": "Tarot",
+  "t2": "Twilight",
+  "tagline": "DRAW THE VEIL ASIDE",
+  "board": [
+   6,
+   4
+  ],
+  "pal": [
+   "#C084FC",
+   "#6B21A8",
+   "#E9D5FF",
+   "#170828"
+  ],
+  "rim": "#FDE68A",
+  "shape": "arch",
+  "chip": 8,
+  "frame": {
+   "w": 2,
+   "style": "double",
+   "r": 12
+  },
+  "font": "serif",
+  "italic": true,
+  "spinIcon": "Star",
+  "bonusIcon": "Moon",
+  "look": "velvet purple, tarot-card arch spin",
+  "cssName": "tarot-layout.css",
+  "port": 19150
+ },
+ "tesla-tower": {
+  "p": "tl",
+  "cls": "TeslaConsole",
+  "name": "Tesla Tower",
+  "t1": "Tesla",
+  "t2": "Tower",
+  "tagline": "LIGHTNING ON THE WIRE",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#60A5FA",
+   "#1D4ED8",
+   "#BFDBFE",
+   "#05102A"
+  ],
+  "rim": "#FDE047",
+  "shape": "hex",
+  "chip": 4,
+  "frame": {
+   "w": 2,
+   "style": "solid",
+   "r": 6
+  },
+  "font": "mono",
+  "track": "0.14em",
+  "spinIcon": "Zap",
+  "bonusIcon": "Cog",
+  "look": "electric coil, lab-instrument plates",
+  "cssName": "tesla-layout.css",
+  "port": 19151
+ },
+ "thunderbird-totem": {
+  "p": "tb",
+  "cls": "ThunderbirdConsole",
+  "name": "Thunderbird Totem",
+  "t1": "Thunderbird",
+  "t2": "Totem",
+  "tagline": "STORM-CALLER ASCENDS",
+  "board": [
+   6,
+   6
+  ],
+  "pal": [
+   "#38BDF8",
+   "#0C4A6E",
+   "#BAE6FD",
+   "#03111C"
+  ],
+  "rim": "#FB923C",
+  "shape": "pent",
+  "chip": 5,
+  "frame": {
+   "w": 3,
+   "style": "ridge",
+   "r": 8
+  },
+  "font": "impact",
+  "spinIcon": "CloudLightning",
+  "bonusIcon": "Feather",
+  "look": "carved totem, storm blue with ember accents",
+  "cssName": "thunderbird-layout.css",
+  "port": 19152
+ },
+ "tortoise-treasury": {
+  "p": "ty",
+  "cls": "TortoiseConsole",
+  "name": "Tortoise Treasury",
+  "t1": "Tortoise",
+  "t2": "Treasury",
+  "tagline": "JADE AND ANCIENT GOLD",
+  "board": [
+   5,
+   5
+  ],
+  "pal": [
+   "#10B981",
+   "#065F46",
+   "#A7F3D0",
+   "#021A12"
+  ],
+  "rim": "#FCD34D",
+  "shape": "flask",
+  "chip": 14,
+  "frame": {
+   "w": 3,
+   "style": "double",
+   "r": 20
+  },
+  "font": "display",
+  "spinIcon": "Shell",
+  "bonusIcon": "Coins",
+  "look": "jade shell and gold, domed spin",
+  "cssName": "tortoise-layout.css",
+  "port": 19153
+ }
+}

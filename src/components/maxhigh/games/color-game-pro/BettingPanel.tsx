@@ -81,13 +81,13 @@ export function BettingPanel({
 
   return (
     <div
-      className="space-y-2.5 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2"
+      className="pro-panel flex flex-col gap-2.5 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2"
       data-game-control-root="color-game-pro"
       data-native-controls="color-game-pro"
     >
       <style>{PANEL_CSS}</style>
 
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+      <div className="grid grid-cols-6 gap-1.5">
         {cfg.spots.map((sp) => {
           const amt = bets[sp.id] ?? 0;
           const active = activeSpot === sp.id;
@@ -98,7 +98,7 @@ export function BettingPanel({
               disabled={disabled}
               onClick={() => onActiveSpot(sp.id)}
               className={cn(
-                "pro-pad relative flex min-h-[3.7rem] flex-col items-center justify-center overflow-hidden rounded-2xl px-1 py-1.5",
+                "pro-pad relative flex min-h-[4.1rem] min-w-0 flex-col items-center justify-center overflow-hidden rounded-2xl px-0.5 py-1.5",
                 active && "pro-pad-active",
                 winning === sp.id && "pro-pad-win",
                 disabled && "pointer-events-none opacity-55",
@@ -112,13 +112,13 @@ export function BettingPanel({
                 }}
               />
               <span
-                className="relative text-[10px] font-black tracking-[0.14em] uppercase"
+                className="relative text-[9px] font-black tracking-[0.04em] uppercase"
                 style={{ textShadow: "0 1px 4px rgba(0,0,0,.7)" }}
               >
                 {sp.label}
               </span>
               <span
-                className="relative text-sm font-bold tabular-nums"
+                className="relative text-[13px] font-bold tabular-nums"
                 style={{ textShadow: "0 1px 4px rgba(0,0,0,.7)" }}
               >
                 {amt > 0 ? `₱${amt}` : `${sp.payoutMult}×`}
@@ -129,7 +129,7 @@ export function BettingPanel({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      <div className="mx-auto flex max-w-[17.5rem] flex-wrap items-center justify-center gap-2">
         {chipValues.map((v) => (
           <button
             key={v}
@@ -188,7 +188,7 @@ export function BettingPanel({
             ×2
           </button>
         )}
-        <div className="ml-auto pr-1 text-xs font-semibold tabular-nums text-cyan-100/80">
+        <div className="px-0.5 text-xs font-semibold tabular-nums text-cyan-100/80">
           Bet ₱{totalWager.toFixed(0)}
         </div>
         <button
@@ -196,7 +196,7 @@ export function BettingPanel({
           disabled={!canDeal}
           onClick={onDeal}
           className={cn(
-            "pro-spin min-w-[7.5rem] rounded-2xl px-5 py-2.5 text-sm font-black tracking-[0.22em] uppercase",
+            "pro-spin min-h-[3.4rem] flex-1 rounded-2xl px-4 py-2.5 text-base font-black tracking-[0.22em] uppercase",
             canDeal && "pro-spin-on",
           )}
           data-control-action="primary"
@@ -214,7 +214,7 @@ const PANEL_CSS = `
   background: rgba(6,8,30,.7); transition: transform .15s, box-shadow .15s;
   box-shadow: 0 0 10px color-mix(in srgb, var(--pad) 28%, transparent), inset 0 0 12px rgba(0,0,0,.4);
 }
-.pro-pad-active { transform: translateY(-3px) scale(1.04); border-color: #fff; box-shadow: 0 0 24px var(--pad), inset 0 0 14px rgba(255,255,255,.18); }
+.pro-pad-active { transform: none; border-color: #fff; box-shadow: 0 0 24px var(--pad), inset 0 0 14px rgba(255,255,255,.18); }
 .pro-pad-win { animation: pro-padw .5s ease-in-out infinite alternate; border-color: #fff; }
 @keyframes pro-padw { from { box-shadow: 0 0 8px var(--pad); } to { box-shadow: 0 0 30px 6px var(--pad); transform: scale(1.07); } }
 .pro-pad-bet { position: absolute; right: 5px; top: 5px; width: 7px; height: 7px; border-radius: 9999px; background: #fde047; box-shadow: 0 0 8px #fde047; }
@@ -231,7 +231,7 @@ const PANEL_CSS = `
   border: 1.5px dashed rgba(255,255,255,.8);
 }
 .pro-mini {
-  border-radius: 10px; padding: 7px 11px; font-size: 11px; font-weight: 800; color: #cffafe;
+  min-width: 2.75rem; min-height: 2.75rem; border-radius: 10px; padding: 7px 9px; font-size: 11px; font-weight: 800; color: #cffafe;
   background: rgba(8,12,40,.65); border: 1px solid rgba(125,211,252,.35); transition: opacity .15s, transform .1s;
 }
 .pro-mini:disabled { opacity: .35; }

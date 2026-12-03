@@ -4,14 +4,14 @@ import type { GameTheme, GameSkin } from "../shared/themes/skin";
 export const skin: GameSkin = {
   motif: "jungle",
   frame: "petal",
-  deck: "console",
+  deck: "thumb",
   voice: "slab",
-  spin: "blade",
+  spin: "circle",
   fx: "leaves",
-  board: "hex",
+  board: "circle",
   atmos: "mist",
   grade: "natural",
-  sym: "outline",
+  sym: "plain",
   mat: "flat",
   win: "ring",
   tune: {

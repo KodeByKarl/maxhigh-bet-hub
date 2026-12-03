@@ -1,0 +1,500 @@
+/* Clockwork Cache cabinet: a "workbench".
+   Board first, then a full-width verdigris SPIN lever bar right under it, then four equal keys, and the readout last as a
+   split-flap ODOMETER (one cell per character). Riveted plate tiles. One border on the board. No panel behind the controls. */
+[data-game-view="clockwork-cache"] {
+  --cw-copper: #d4955a;
+  --cw-brass: #e6c48c;
+  --cw-teal: #5fd1b8;
+  --cw-ink: #1a1208;
+  container-type: size;
+  color: #f4e6cf;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+}
+.cw-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.cw-identity__brand {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #9fd8c9;
+  text-shadow: 0 1px 4px #000;
+}
+.cw-identity h1 {
+  margin: 0;
+  font-size: clamp(16px, 4.9cqw, 26px);
+  line-height: 1.1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cw-brass);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="clockwork-cache"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #1a1208d9;
+}
+[data-game-modal="clockwork-cache"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="clockwork-cache"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #1a1208d9;
+}
+body:has(.bb-close) [data-game-modal="clockwork-cache"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="clockwork-cache"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + workbench are one group, centred. The board is the biggest thing on screen. */
+[data-game-view="clockwork-cache"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="clockwork-cache"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="clockwork-cache"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Tiles are flat riveted plates (four rivet dots each). */
+[data-game-view="clockwork-cache"] .realms-well {
+  padding: 4px !important;
+  border: 1px solid #d4955ab3;
+  border-radius: 10px !important;
+  clip-path: none !important;
+  background: linear-gradient(170deg, #2b1e0ef2, #110b04f7 60%, #241909f2) !important;
+  box-shadow: 0 14px 40px #000a !important;
+}
+[data-game-view="clockwork-cache"] .realms-well::before,
+[data-game-view="clockwork-cache"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="clockwork-cache"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 20px),
+    600px,
+    calc((100cqh - 74px - 10px - 230px - 12px - 12px) * 1.2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+[data-game-view="clockwork-cache"][data-board="plate"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 6px !important;
+  background-color: #1f160a !important;
+  background-image:
+    radial-gradient(circle at 6px 6px, #8a6a3a 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #8a6a3a 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 6px calc(100% - 6px), #8a6a3a 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #8a6a3a 0 1.6px, transparent 2.4px) !important;
+}
+[data-game-view="clockwork-cache"][data-board="plate"] [data-gs-board] img {
+  scale: 1.02;
+}
+
+/* Workbench: lever / keys / odometer. */
+.cw-console {
+  position: relative;
+  display: grid;
+  grid-template-rows: 74px 64px 62px;
+  row-gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.cw-console::before,
+.cw-console::after {
+  display: none !important;
+}
+.cw-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s;
+}
+.cw-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cw-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.cw-console button:focus-visible {
+  outline: 2px solid #fff2d6;
+  outline-offset: 3px;
+}
+.cw-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cw-spin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid #c4f5e8;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #8ff0da 0%, #3fb59b 52%, #1f7664 100%);
+  color: var(--cw-ink);
+  box-shadow:
+    inset 0 2px 3px #f0fffaaa,
+    inset 0 -5px 10px #0c4a3d88,
+    0 6px 18px #000a,
+    0 0 24px #5fd1b840;
+}
+.cw-spin > span {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.cw-spin[data-active="true"] > svg {
+  animation: cw-turn 2.4s linear infinite;
+}
+@keyframes cw-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.cw-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.cw-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #d4955a66;
+  border-radius: 10px;
+  background: #1e1509f2;
+  color: #f4e6cf;
+  box-shadow: 0 4px 14px #0009;
+}
+.cw-key > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cdb08a;
+}
+.cw-key strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff2d6;
+  padding-inline: 3px;
+}
+.cw-bonus {
+  border-color: #5fd1b888;
+}
+.cw-bonus > span {
+  color: var(--cw-teal);
+}
+.cw-auto[aria-pressed="true"],
+.cw-settings-toggle[aria-expanded="true"] {
+  background: var(--cw-copper);
+  color: var(--cw-ink);
+}
+.cw-auto[aria-pressed="true"] > span,
+.cw-settings-toggle[aria-expanded="true"] > span {
+  color: var(--cw-ink);
+}
+.cw-settings-toggle {
+  position: relative;
+  color: var(--cw-brass);
+}
+.cw-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cw-teal);
+  box-shadow: 0 0 6px var(--cw-teal);
+}
+/* Odometer: each character is its own split-flap cell. */
+.cw-ledger {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  column-gap: 14px;
+  align-items: end;
+}
+.cw-meter {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.cw-meter[data-meter="win"] {
+  justify-items: end;
+}
+.cw-meter > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d3b88f;
+  text-shadow: 0 1px 6px #000;
+}
+.cw-meter strong {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 0;
+  font-size: 0;
+}
+.cw-meter strong i {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: clamp(8px, 2.5cqw, 14px);
+  height: clamp(24px, 7cqw, 34px);
+  margin-right: 2px;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, transparent calc(50% - 0.5px), #000 calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(180deg, #2a1d0d, #140d05);
+  box-shadow: 0 2px 6px #0009;
+  color: var(--cw-brass);
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(14px, 4.6cqw, 22px);
+  line-height: clamp(24px, 7cqw, 34px);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.cw-meter strong i[data-d] {
+  width: clamp(14px, 4.6cqw, 22px);
+}
+.cw-meter[data-winning="true"] strong i {
+  color: var(--cw-teal);
+}
+.cw-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  top: 150px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #d4955a77;
+  border-radius: 12px;
+  background: #140d05;
+  box-shadow: 0 12px 35px #000c;
+}
+.cw-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: #f4e6cf;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cw-settings button[aria-pressed="true"] {
+  background: #5a3d17;
+}
+.cw-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.cw-console[data-slot-deck="clockwork-cache"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].cw-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.cw-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #d4955a66;
+  border-radius: 4px;
+  background: #140d05d9;
+  color: #dcc7a6;
+  font:
+    700 11px/1.3 Consolas,
+    "Courier New",
+    monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cw-toast__pill[data-kind="win"] {
+  border-color: #5fd1b8cc;
+  color: #a8f0df;
+}
+[data-sonner-toaster]:has(.cw-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.cw-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+@container (max-width: 340px) {
+  .cw-key strong {
+    font-size: 13px;
+  }
+}
+
+/* Landscape phones: board left, workbench right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .cw-identity {
+    top: 10px;
+  }
+  .cw-identity h1 {
+    font-size: 19px;
+  }
+  [data-game-view="clockwork-cache"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="clockwork-cache"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .cw-console {
+    max-width: none;
+    grid-template-rows: 66px 60px 56px;
+  }
+  .cw-meter strong i {
+    width: 10px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 16px;
+  }
+  .cw-meter strong i[data-d] {
+    width: 15px;
+  }
+  .cw-settings {
+    top: 134px;
+  }
+  [data-game-view="clockwork-cache"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 340px - 14px - 12px),
+      calc((100cqh - 58px - 8px - 12px) * 1.2)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="clockwork-cache"] .cw-console {
+    grid-template-rows: 52px 52px 46px;
+    row-gap: 6px;
+  }
+  [data-game-view="clockwork-cache"] .cw-meter strong i {
+    height: 22px;
+    line-height: 22px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-spin[data-active="true"] > svg {
+    animation: none;
+  }
+  .cw-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="clockwork-cache"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="clockwork-cache"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="clockwork-cache"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="clockwork-cache"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="clockwork-cache"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="clockwork-cache"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="clockwork-cache"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="clockwork-cache"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="clockwork-cache"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="clockwork-cache"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

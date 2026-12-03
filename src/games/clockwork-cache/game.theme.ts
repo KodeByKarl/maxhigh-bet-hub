@@ -8,7 +8,7 @@ export const skin: GameSkin = {
   voice: "techno",
   spin: "coin",
   fx: "none",
-  board: "chamfer",
+  board: "plate",
   atmos: "grid",
   grade: "warm",
   sym: "outline",

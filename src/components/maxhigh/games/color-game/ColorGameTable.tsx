@@ -301,48 +301,36 @@ export function ColorGameTable({
       <div className="pointer-events-none absolute inset-0 cg-felt" />
       <div className="pointer-events-none absolute inset-x-0 top-0 cg-bunting" />
 
-      <header className="relative z-20 flex shrink-0 items-center justify-between gap-2 px-3 pt-[max(2.9rem,calc(env(safe-area-inset-top)+2.4rem))] pr-14 sm:pr-4">
-        <div className="min-w-0">
-          <div className="cg-title truncate text-[1.15rem] font-black tracking-[0.14em] uppercase">
-            {gameName}
-          </div>
-          <div className="text-[10px] font-semibold tracking-[0.18em] text-white/55 uppercase">
-            Carnival colors · pays {cfg.spots[0]?.payoutMult ?? 5.5}×
-          </div>
+      <header className="cg-head relative z-20 shrink-0 px-3 pt-[max(2.9rem,calc(env(safe-area-inset-top)+2.4rem))]">
+        <div className="cg-title truncate text-[1.15rem] font-black tracking-[0.14em] uppercase">
+          {gameName}
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={muted ? "Unmute" : "Mute"}
-            onClick={() => {
-              const next = !muted;
-              setMuted(next);
-              setColorGameMuted(next);
-              if (!next) {
-                unlockColorGameAudio();
-                playColorGameSound("chip");
-              }
-            }}
-            className="grid size-9 place-items-center rounded-full border border-amber-300/40 bg-black/45 text-amber-200"
-          >
-            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-          </button>
-          {balance != null && (
-            <div className="cg-balance rounded-2xl px-3 py-1.5 text-base font-bold tabular-nums">
-              ₱{balance.toFixed(2)}
-            </div>
-          )}
-        </div>
+        {balance != null && (
+          <div className="cg-balance" aria-label="Balance">
+            <span>Balance</span>
+            <strong className="tabular-nums">₱{balance.toFixed(2)}</strong>
+          </div>
+        )}
       </header>
+      <button
+        type="button"
+        aria-label={muted ? "Unmute" : "Mute"}
+        onClick={() => {
+          const next = !muted;
+          setMuted(next);
+          setColorGameMuted(next);
+          if (!next) {
+            unlockColorGameAudio();
+            playColorGameSound("chip");
+          }
+        }}
+        className="cg-mute"
+      >
+        {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+      </button>
 
-      <div className="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center px-3 py-1">
-        <div
-          className="relative mx-auto aspect-square shrink-0"
-          style={{
-            width: "min(92vw, calc(100dvh - 18.5rem), 27rem)",
-            containerType: "inline-size",
-          }}
-        >
+      <div className="cg-stage relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center px-3 py-1">
+        <div className="cg-wheel relative mx-auto aspect-square shrink-0">
           {/* glow behind wheel */}
           <div
             className={cn("cg-halo absolute -inset-[8%] rounded-full", spinning && "cg-halo-fast")}
@@ -508,7 +496,7 @@ export function ColorGameTable({
 
         <div
           className={cn(
-            "mt-4 rounded-full px-5 py-1.5 text-center text-sm font-bold tracking-wide backdrop-blur",
+            "cg-banner mt-3 rounded-full px-5 py-1.5 text-center text-sm font-bold tracking-wide backdrop-blur",
             lastCredit > 0
               ? "cg-win-banner bg-emerald-500/30 text-emerald-100 ring-1 ring-emerald-300/50"
               : "bg-black/45 text-white/85 ring-1 ring-white/10",
@@ -518,7 +506,7 @@ export function ColorGameTable({
         </div>
       </div>
 
-      <div className="relative z-20 shrink-0 border-t border-amber-300/20 bg-black/55 backdrop-blur-sm">
+      <div className="cg-panelwrap relative z-20 shrink-0 border-t border-amber-300/20 bg-black/55 backdrop-blur-sm">
         <BettingPanel
           cfg={cfg}
           bets={bets}
@@ -618,6 +606,36 @@ const CSS = `
   0% { transform: translate(0,0) rotate(0); opacity: 1; }
   70% { opacity: 1; }
   100% { transform: translate(var(--x), calc(var(--y) + 140px)) rotate(var(--r)); opacity: 0; }
+}
+/* ---- Phone layout ---- */
+.cg-wheel { width: min(92vw, calc(100dvh - 27.5rem), 27rem); container-type: inline-size; }
+.cg-head { display: grid; gap: 6px; padding-right: 7.5rem; }
+.cg-balance {
+  display: inline-flex; align-items: baseline; gap: 8px; justify-self: start;
+  padding: 3px 12px; border-radius: 12px;
+  background: linear-gradient(180deg, rgba(0,0,0,.65), rgba(20,16,4,.75));
+  border: 1px solid rgba(251,191,36,.5); color: #fde68a;
+}
+.cg-balance span { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(253,230,138,.7); }
+.cg-balance strong { font-size: 16px; font-weight: 800; }
+.cg-mute {
+  position: absolute; z-index: 30; right: 66px; top: max(18px, env(safe-area-inset-top));
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9999px;
+  border: 1px solid rgba(252,211,77,.45); background: rgba(0,0,0,.55); color: #fde68a;
+}
+.cg-banner { max-width: calc(100% - 8px); }
+@media (orientation: portrait) and (max-height: 700px) {
+  .cg-head { padding-top: 2.2rem !important; gap: 4px; }
+  .cg-wheel { margin-top: 0.9rem; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .cg-root { display: grid !important; grid-template-columns: minmax(0, 1fr) 440px; grid-template-rows: auto minmax(0, 1fr); }
+  .cg-bunting { height: 1.3rem; right: auto !important; width: calc(100% - 440px); }
+  .cg-head { grid-column: 1; grid-row: 1; padding-top: 1.7rem !important; padding-right: 1rem; }
+  .cg-stage { grid-column: 1; grid-row: 2; padding-bottom: 8px; }
+  .cg-panelwrap { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-top: 0; border-left: 1px solid rgba(252,211,77,.2); padding-top: 1.4rem; background: rgba(0,0,0,.28); backdrop-filter: none; }
+  .cg-wheel { width: min(calc(100dvh - 9.5rem), 46vw); }
+  .cg-banner { margin-top: 8px; font-size: 12px; padding-block: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cg-halo, .cg-bulb, .cg-win-slice, .cg-confetti { animation: none; }

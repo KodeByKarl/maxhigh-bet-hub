@@ -87,12 +87,12 @@ export function BettingPanel({
 
   return (
     <div
-      className="space-y-2.5 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1"
+      className="cg-panel flex flex-col gap-2.5 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2"
       data-game-control-root="color-game"
       data-native-controls="color-game"
     >
       <style>{PANEL_CSS}</style>
-      <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+      <div className="grid grid-cols-6 gap-1.5">
         {cfg.spots.map((sp) => {
           const amt = bets[sp.id] ?? 0;
           const active = activeSpot === sp.id;
@@ -103,8 +103,8 @@ export function BettingPanel({
               disabled={disabled}
               onClick={() => onActiveSpot(sp.id)}
               className={cn(
-                "relative flex min-h-[3.6rem] flex-col items-center justify-center overflow-hidden rounded-xl border-2 px-1 py-1.5 transition-all duration-150",
-                active ? "-translate-y-0.5 scale-[1.04] shadow-xl" : "opacity-90",
+                "relative flex min-h-[4.1rem] min-w-0 flex-col items-center justify-center overflow-hidden rounded-xl border-2 px-0.5 py-1.5 transition-all duration-150",
+                active ? "shadow-xl" : "opacity-85",
                 winning === sp.id && "cg-pad-win",
                 disabled && "pointer-events-none opacity-50",
               )}
@@ -119,10 +119,10 @@ export function BettingPanel({
               }}
             >
               <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />
-              <span className="relative text-[10px] font-black tracking-wide uppercase">
+              <span className="relative text-[9px] font-black tracking-normal uppercase">
                 {sp.label}
               </span>
-              <span className="relative text-sm font-bold tabular-nums">
+              <span className="relative text-[13px] font-bold tabular-nums">
                 {amt > 0 ? `₱${amt}` : `${sp.payoutMult}×`}
               </span>
             </button>
@@ -130,7 +130,7 @@ export function BettingPanel({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
+      <div className="mx-auto flex max-w-[17.5rem] flex-wrap items-center justify-center gap-2">
         {chipValues.map((v) => (
           <button
             key={v}
@@ -160,7 +160,7 @@ export function BettingPanel({
           type="button"
           disabled={disabled || totalWager <= 0}
           onClick={undoLast}
-          className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-semibold text-white/80 disabled:opacity-40"
+          className="min-w-[3.4rem] rounded-lg border border-white/20 bg-black/35 px-2.5 py-2 text-xs font-semibold text-white/80 disabled:opacity-40"
           data-control-action="secondary"
         >
           Undo
@@ -169,12 +169,12 @@ export function BettingPanel({
           type="button"
           disabled={disabled || totalWager <= 0}
           onClick={onClearAll}
-          className="rounded-lg border border-white/20 bg-black/35 px-3 py-2 text-xs font-semibold text-white/80 disabled:opacity-40"
+          className="min-w-[3.4rem] rounded-lg border border-white/20 bg-black/35 px-2.5 py-2 text-xs font-semibold text-white/80 disabled:opacity-40"
           data-control-action="secondary"
         >
           Clear
         </button>
-        <div className="ml-auto text-xs font-semibold tabular-nums text-white/70">
+        <div className="px-1 text-xs font-semibold tabular-nums text-white/70">
           Bet ₱{totalWager.toFixed(0)}
         </div>
         <button
@@ -182,7 +182,7 @@ export function BettingPanel({
           disabled={!canDeal}
           onClick={onDeal}
           className={cn(
-            "min-w-[7.5rem] rounded-xl border-2 px-5 py-2.5 text-sm font-black tracking-widest uppercase transition",
+            "min-h-[3.4rem] flex-1 rounded-xl border-2 px-5 py-2.5 text-base font-black tracking-widest uppercase transition",
             canDeal
               ? "cg-spin-btn border-amber-100/80 bg-gradient-to-b from-amber-200 via-amber-400 to-orange-600 text-slate-900 shadow-[0_0_22px_rgba(251,191,36,.55)] active:scale-95"
               : "border-white/10 bg-slate-700 text-white/40",

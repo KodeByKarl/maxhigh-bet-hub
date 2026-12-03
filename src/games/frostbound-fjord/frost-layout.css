@@ -1,0 +1,570 @@
+/* Frostbound Fjord cabinet: a wide 8x4 board with a compact, thumb-centred dock.
+   Dock grid (portrait and landscape share it):
+     [ balance            last win ]
+     [ -        bet          +     ]
+     [ turbo ]  (  SPIN  )  [ bonus ]
+     [ auto  ]              [ info  ]
+   Ice-blue / silver / navy. One frame on the board, no panel behind the controls. */
+[data-game-view="frostbound-fjord"] {
+  --ff-ice: #7dd3fc;
+  --ff-ice-hi: #e0f2fe;
+  --ff-silver: #cbd5e1;
+  --ff-navy: #06121f;
+  --ff-dock-w: 340px;
+  --ff-spin: 100px;
+  container-type: size;
+  color: #eaf6ff;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+.ff-identity {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+}
+.ff-identity__brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #bae6fdcc;
+  text-shadow: 0 1px 4px #000;
+}
+.ff-identity h1 {
+  margin: 0;
+  font-size: clamp(17px, 5.2cqw, 30px);
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ff-silver);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.ff-identity h1 span {
+  color: var(--ff-ice);
+  text-shadow:
+    0 0 12px #7dd3fc66,
+    0 2px 10px #000;
+}
+
+/* Sound + Close: same size, same row, never overlapping. */
+[data-game-view="frostbound-fjord"] [data-realms-game] > button {
+  top: max(16px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #06121fd9;
+}
+[data-game-modal="frostbound-fjord"] > div:has(> button[aria-label="Close game"]) {
+  top: max(16px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="frostbound-fjord"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #06121fd9;
+}
+body:has(.bb-close) [data-game-modal="frostbound-fjord"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="frostbound-fjord"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + dock are one centred group. */
+[data-game-view="frostbound-fjord"] .realms-playfield {
+  padding: 70px 8px max(14px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="frostbound-fjord"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="frostbound-fjord"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+/* One frame: a thin silver-ice rim on a navy glass plate. */
+[data-game-view="frostbound-fjord"] .realms-well {
+  padding: 6px !important;
+  margin-inline: auto;
+  border: 1px solid #bae6fd8c;
+  border-radius: 18px !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background: linear-gradient(165deg, #0b2238ef, #05101cf5 55%, #0a2036ef) !important;
+  box-shadow:
+    inset 0 1px 0 #e0f2fe44,
+    0 14px 40px #000a,
+    0 0 30px #7dd3fc14 !important;
+}
+[data-game-view="frostbound-fjord"] .realms-well::before,
+[data-game-view="frostbound-fjord"] .realms-well::after {
+  display: none !important;
+}
+/* Board width: full width in portrait, otherwise bounded by the height left over by the dock. */
+[data-game-view="frostbound-fjord"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 28px),
+    720px,
+    calc((100cqh - 70px - 16px - 208px - 14px - 14px) * 2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+
+/* Dock */
+.ff-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ff-spin) minmax(0, 1fr);
+  grid-template-rows: 38px 48px calc(var(--ff-spin) - 4px);
+  grid-template-areas:
+    "ledger ledger ledger"
+    "bet bet bet"
+    "left spin right";
+  column-gap: 10px;
+  row-gap: 8px;
+  width: 100%;
+  max-width: var(--ff-dock-w);
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.ff-console::before,
+.ff-console::after {
+  display: none !important;
+}
+.ff-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s,
+    transform 0.1s;
+}
+.ff-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ff-console button:not(:disabled):active {
+  filter: brightness(0.88);
+  transform: scale(0.97);
+}
+.ff-console button:focus-visible {
+  outline: 2px solid var(--ff-ice-hi);
+  outline-offset: 3px;
+}
+.ff-console strong,
+.ff-console em {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+.ff-ledger {
+  grid-area: ledger;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.ff-meter {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.ff-meter[data-meter="win"] {
+  text-align: right;
+}
+.ff-meter > span,
+.ff-bet__value > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a5d8f3;
+}
+.ff-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(15px, 4.8cqw, 20px);
+  letter-spacing: -0.01em;
+}
+.ff-meter[data-winning="true"] strong {
+  color: var(--ff-ice);
+}
+
+.ff-bet {
+  grid-area: bet;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  gap: 6px;
+}
+.ff-step,
+.ff-bet__value,
+.ff-chip {
+  border: 1px solid #7dd3fc55;
+  background: #06121ff2;
+  color: #eaf6ff;
+  box-shadow: 0 4px 14px #0009;
+}
+.ff-step {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--ff-ice);
+}
+.ff-bet__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  border-color: #bae6fd88;
+}
+.ff-bet__value strong {
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
+}
+
+.ff-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  min-height: 0;
+}
+.ff-side--l {
+  grid-area: left;
+}
+.ff-side--r {
+  grid-area: right;
+}
+.ff-chip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon label"
+    "icon sub";
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 1px;
+  padding: 0 8px;
+  border-radius: 14px;
+  text-align: left;
+}
+.ff-chip > svg {
+  grid-area: icon;
+  color: var(--ff-ice);
+}
+.ff-chip > span {
+  grid-area: label;
+  align-self: end;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ff-chip > em {
+  grid-area: sub;
+  align-self: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.ff-chip:not(:has(> em)) > span {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.ff-turbo[aria-pressed="true"],
+.ff-auto[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--ff-ice-hi), var(--ff-ice));
+  color: var(--ff-navy);
+  border-color: var(--ff-ice-hi);
+}
+.ff-turbo[aria-pressed="true"] > svg,
+.ff-turbo[aria-pressed="true"] > em,
+.ff-auto[aria-pressed="true"] > svg {
+  color: var(--ff-navy);
+}
+.ff-bonus {
+  border-color: #bae6fdaa;
+}
+
+/* SPIN: a round frosted medallion. idle / busy (skip) / auto (stop) / free spin. */
+.ff-spin {
+  grid-area: spin;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: var(--ff-spin);
+  height: var(--ff-spin);
+  align-self: center;
+  border: 2px solid var(--ff-ice-hi);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, #f0f9ff 0%, #7dd3fc 48%, #0369a1 100%);
+  color: var(--ff-navy);
+  box-shadow:
+    inset 0 3px 5px #fffc,
+    inset 0 -8px 14px #07406a99,
+    0 6px 18px #000a,
+    0 0 28px #7dd3fc55;
+}
+.ff-spin > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ff-spin[data-state="busy"] {
+  background: radial-gradient(circle at 50% 28%, #cbd5e1 0%, #64748b 55%, #1e293b 100%);
+  border-color: #cbd5e1;
+  color: #f1f5f9;
+  box-shadow:
+    inset 0 3px 5px #fff6,
+    0 6px 18px #000a;
+}
+.ff-spin[data-state="busy"] > svg {
+  animation: ff-turn 2.4s linear infinite;
+}
+.ff-spin[data-state="auto"] {
+  background: radial-gradient(circle at 50% 28%, #1d4ed8 0%, #172554 80%);
+  border-color: var(--ff-ice);
+  color: var(--ff-ice-hi);
+  animation: ff-pulse 1.6s ease-in-out infinite;
+}
+.ff-spin[data-state="free"] {
+  background: radial-gradient(circle at 50% 28%, #ccfbf1 0%, #2dd4bf 50%, #115e59 100%);
+  border-color: #ccfbf1;
+}
+.ff-spin:disabled[data-state="idle"] {
+  filter: saturate(0.4);
+}
+@keyframes ff-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ff-pulse {
+  50% {
+    box-shadow:
+      0 6px 18px #000a,
+      0 0 44px #7dd3fcbb;
+  }
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].ff-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.ff-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #7dd3fc66;
+  border-radius: 999px;
+  background: #06121fd9;
+  color: #cfe9f8;
+  font:
+    700 11px/1.3 "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ff-toast__pill[data-kind="win"] {
+  border-color: #bae6fddd;
+  color: #e0f2fe;
+}
+[data-sonner-toaster]:has(.ff-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.ff-toast) {
+    --offset-top: 80px !important;
+    --mobile-offset-top: 80px !important;
+  }
+}
+
+@container (max-width: 350px) {
+  .ff-console {
+    column-gap: 7px;
+  }
+  .ff-chip {
+    padding: 0 6px;
+    column-gap: 5px;
+  }
+  .ff-chip > span {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+  .ff-chip > em {
+    font-size: 11px;
+  }
+}
+
+/* Large screens: let the board breathe. */
+@container (min-width: 700px) and (min-height: 700px) {
+  [data-game-view="frostbound-fjord"] {
+    --ff-dock-w: 420px;
+    --ff-spin: 112px;
+  }
+  .ff-console {
+    grid-template-rows: 42px 54px calc(var(--ff-spin) - 4px);
+  }
+  .ff-meter strong {
+    font-size: 22px;
+  }
+}
+
+/* Landscape: board left, dock right (thumb side). */
+@container (orientation: landscape) and (max-height: 600px) {
+  [data-game-view="frostbound-fjord"] {
+    --ff-dock-w: 300px;
+  }
+  .ff-identity {
+    top: 10px;
+  }
+  .ff-identity h1 {
+    font-size: 20px;
+  }
+  [data-game-view="frostbound-fjord"] .realms-playfield {
+    padding: 56px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="frostbound-fjord"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) var(--ff-dock-w);
+    grid-template-rows: auto;
+    max-width: 1100px;
+    align-items: center;
+    gap: 16px;
+  }
+  .ff-console {
+    max-width: none;
+    grid-template-rows: 34px 46px calc(var(--ff-spin) - 4px);
+    row-gap: 7px;
+  }
+  .ff-meter strong {
+    font-size: 16px;
+  }
+  [data-game-view="frostbound-fjord"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - var(--ff-dock-w) - 16px - 14px),
+      calc((100cqh - 56px - 8px - 14px) * 2)
+    ) !important;
+  }
+}
+@container (orientation: landscape) and (max-height: 360px) {
+  [data-game-view="frostbound-fjord"] {
+    --ff-dock-w: 280px;
+  }
+  .ff-console {
+    grid-template-rows: 30px 44px calc(var(--ff-spin) - 4px);
+    row-gap: 5px;
+  }
+  .ff-bet {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+  }
+  .ff-bet__value > span {
+    display: none;
+  }
+  .ff-meter > span {
+    font-size: 8px;
+  }
+  .ff-meter strong {
+    font-size: 14px;
+  }
+  [data-game-view="frostbound-fjord"] .realms-playfield {
+    padding-top: 50px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-spin[data-state="auto"],
+  .ff-spin[data-state="busy"] > svg {
+    animation: none;
+  }
+  .ff-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="frostbound-fjord"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="frostbound-fjord"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="frostbound-fjord"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="frostbound-fjord"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="frostbound-fjord"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="frostbound-fjord"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="frostbound-fjord"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="frostbound-fjord"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="frostbound-fjord"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="frostbound-fjord"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

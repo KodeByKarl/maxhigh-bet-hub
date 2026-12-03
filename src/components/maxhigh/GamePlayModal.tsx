@@ -1500,6 +1500,7 @@ export function GamePlayModal({ game, open, onOpenChange }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={`${game.name} game`}
+      data-game-modal={game.id}
     >
       {/* Extra opaque plate in case of any subpixel gap */}
       <div className="pointer-events-none absolute inset-0 bg-[#0A0912]" aria-hidden />

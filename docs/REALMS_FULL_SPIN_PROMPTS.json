@@ -1,0 +1,156 @@
+[
+  {
+    "id": "magma-anvil",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 5:1 forged iron action bar, full riveted obsidian housing, molten copper inset press surface, orange lava seams, compact carved clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/magma-anvil.png",
+    "asset": "public/images/controls/realms-full-spin/magma-anvil-v1.webp"
+  },
+  {
+    "id": "monarch-meadow",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.4:1 botanical royal-garden spin pad, complete sculpted gold oval-petal housing with butterfly-wing flourishes, polished moss jade inset, delicate ivory flowers, clockwise gold arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/monarch-meadow.png",
+    "asset": "public/images/controls/realms-full-spin/monarch-meadow-v1.webp"
+  },
+  {
+    "id": "monsoon-grove",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.3:1 tropical raindrop spin enclosure, complete curved dark teak and bronze leaf housing, rain-beaded emerald glass surface, turquoise clockwise arrow in upper half, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/monsoon-grove.png",
+    "asset": "public/images/controls/realms-full-spin/monsoon-grove-v1.webp"
+  },
+  {
+    "id": "moonwell-mysteries",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: square perfectly circular lunar well button, entire silver concentric stone rim and moonstone bowl, luminous periwinkle glass, crescent details, silver clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/moonwell-mysteries.png",
+    "asset": "public/images/controls/realms-full-spin/moonwell-mysteries-v1.webp"
+  },
+  {
+    "id": "nebula-nomads",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 4:1 deep-space survey launch console button, complete asymmetrical titanium cyan-lit housing and dark blue glass press surface, star-map etchings, small luminous clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/nebula-nomads.png",
+    "asset": "public/images/controls/realms-full-spin/nebula-nomads-v1.webp"
+  },
+  {
+    "id": "northwind-narwhal",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.4:1 arctic nautical navigation dial button, complete frost-silver arch-shaped housing, ice blue domed glass press surface, engraved compass marks and rope details, silver clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/northwind-narwhal.png",
+    "asset": "public/images/controls/realms-full-spin/northwind-narwhal-v1.webp"
+  },
+  {
+    "id": "obsidian-oracle",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: portrait 0.8:1 scrying altar spin button, complete tall arched black volcanic-glass housing, engraved violet silver rim, dark purple gemstone inset surface, luminous arcane clockwise arrow in upper center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/obsidian-oracle.png",
+    "asset": "public/images/controls/realms-full-spin/obsidian-oracle-v1.webp"
+  },
+  {
+    "id": "orchid-oasis",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: wide 2:1 luxury orchid spin capsule, complete polished rose-gold oval housing, pearlescent pink glass press surface, restrained sculpted orchid accents, small gold clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/orchid-oasis.png",
+    "asset": "public/images/controls/realms-full-spin/orchid-oasis-v1.webp"
+  },
+  {
+    "id": "persian-peacock",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: square Persian palace throne spin button, complete domed turquoise enamel and engraved gold alcove housing, jade glass press surface, peacock feather engraving, gold clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/persian-peacock.png",
+    "asset": "public/images/controls/realms-full-spin/persian-peacock-v1.webp"
+  },
+  {
+    "id": "polar-prism",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: tall portrait 0.5:1 crystalline ice spin enclosure, entire asymmetric cut-silver and refracted cyan prism housing, pale iridescent glass inset, compact silver clockwise arrow near upper center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/polar-prism.png",
+    "asset": "public/images/controls/realms-full-spin/polar-prism-v1.webp"
+  },
+  {
+    "id": "potion-parlor",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: portrait 0.8:1 alchemy flask spin button, entire ornamental copper and lilac glass bottle housing including short neck and rounded base, glowing purple potion press surface, gold clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/potion-parlor.png",
+    "asset": "public/images/controls/realms-full-spin/potion-parlor-v1.webp"
+  },
+  {
+    "id": "rocket-rendezvous",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 3:1 retro spacecraft launch key, complete aluminum instrument bezel with copper screws, thick coral-orange illuminated inset press surface, compact ivory clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/rocket-rendezvous.png",
+    "asset": "public/images/controls/realms-full-spin/rocket-rendezvous-v1.webp"
+  },
+  {
+    "id": "salamander-sun",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 3:1 solar altar spin cradle, entire bronze radiant horizontal housing including a central circular golden sun press surface and sculpted salamander accents to the sides, sunstone clockwise arrow at upper center of circular face, clear lower-center label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/salamander-sun.png",
+    "asset": "public/images/controls/realms-full-spin/salamander-sun-v1.webp"
+  },
+  {
+    "id": "saturn-rings",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: wide 1.7:1 planetary ring spin assembly, entire elliptical antique bronze orbital housing surrounding a central spherical pearl amber press surface, elegant orbital etchings, clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/saturn-rings.png",
+    "asset": "public/images/controls/realms-full-spin/saturn-rings-v1.webp"
+  },
+  {
+    "id": "shogun-sakura",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: portrait 0.85:1 Japanese lacquer spin seal, complete rectangular dark wooden torii-inspired housing and red lacquer inset press surface, brass corner fittings and subtle carved sakura petals, ivory clockwise arrow in upper half, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/shogun-sakura.png",
+    "asset": "public/images/controls/realms-full-spin/shogun-sakura-v1.webp"
+  },
+  {
+    "id": "snowglobe-sorcery",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.3:1 enchanted winter snowglobe spin button, complete frost-silver dome rim and ivory music-box pedestal, luminous icy blue glass press surface with restrained suspended snow, silver clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/snowglobe-sorcery.png",
+    "asset": "public/images/controls/realms-full-spin/snowglobe-sorcery-v1.webp"
+  },
+  {
+    "id": "stag-spirit-glade",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.4:1 mystical forest spin alcove, entire carved dark wood arched housing with antler branch details, emerald jade inset press surface, soft gold clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/stag-spirit-glade.png",
+    "asset": "public/images/controls/realms-full-spin/stag-spirit-glade-v1.webp"
+  },
+  {
+    "id": "steamforge-express",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: wide 2:1 steampunk locomotive flywheel spin key, complete bolted brass and iron oval gear housing, golden enamel press surface, steam-gauge engraving, compact dark bronze clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/steamforge-express.png",
+    "asset": "public/images/controls/realms-full-spin/steamforge-express-v1.webp"
+  },
+  {
+    "id": "tarot-twilight",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: portrait 0.85:1 ornate tarot-card spin button, complete gilded rectangular velvet-purple card housing, layered engraved gold border and dark amethyst glass press surface, celestial corner motifs, gold clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/tarot-twilight.png",
+    "asset": "public/images/controls/realms-full-spin/tarot-twilight-v1.webp"
+  },
+  {
+    "id": "tesla-tower",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 3:1 electrical laboratory coil spin switch, complete copper terminal endcaps and glass tube housing, illuminated cyan glass press surface, fine brass coil details, compact lightning-shaped clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/tesla-tower.png",
+    "asset": "public/images/controls/realms-full-spin/tesla-tower-v1.webp"
+  },
+  {
+    "id": "thunderbird-totem",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: very wide 4:1 storm totem spin seal, complete carved cedar and hammered bronze horizontal housing with restrained feather-shaped endcaps, blue gray enamel press surface, compact turquoise clockwise arrow on left, clear center-right label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/thunderbird-totem.png",
+    "asset": "public/images/controls/realms-full-spin/thunderbird-totem-v1.webp"
+  },
+  {
+    "id": "tortoise-treasury",
+    "mode": "built-in imagegen",
+    "prompt": "Use case: stylized-concept. Production raster UI asset for a premium fantasy slot game. Create ONE COMPLETE SPIN BUTTON AND ITS ENTIRE SURROUNDING CONTAINER: landscape 1.4:1 jade treasure shell spin vault, entire domed tortoise-shell bronze and gold housing with carved shell segments, polished green jade press surface, small gold clockwise arrow above center, clear lower label area. The whole outer housing, rim, decorative frame, inner press surface and subtle edge lighting must be drawn in this single image. Straight-on orthographic view, precise balanced silhouette, fills 94% of canvas, isolated on genuine transparency. Rich dimensional game UI rendering, legible at mobile size, cohesive materials. No separate floating item icon, no scene, no UI mockup, no additional controls, no lettering, no words, no watermark. Leave the specified label area uncluttered for native dynamic text.",
+    "source": "output/realms-full-spin/tortoise-treasury.png",
+    "asset": "public/images/controls/realms-full-spin/tortoise-treasury-v1.webp"
+  }
+]

@@ -8,7 +8,7 @@ export const skin: GameSkin = {
   voice: "slab",
   spin: "shield",
   fx: "leaves",
-  board: "hex",
+  board: "glass",
   atmos: "godrays",
   grade: "natural",
   sym: "glow",

@@ -1,0 +1,524 @@
+/* Atelier-only presentation. Original backdrop, symbol art and effects stay in Realms. */
+[data-game-view="alchemist-atelier"] {
+  container-type: size;
+  --atelier-gold: #e7cd86;
+  --atelier-ink: #f4edcf;
+}
+.atelier-identity {
+  position: absolute;
+  inset: 12px 68px auto 22px;
+  z-index: 25;
+  height: 48px;
+  pointer-events: none;
+  color: var(--atelier-gold);
+}
+.atelier-identity__eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+.atelier-identity h1 {
+  margin: 0;
+  font:
+    small-caps 600 26px/1.15 Georgia,
+    serif;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px #000;
+}
+[data-game-view="alchemist-atelier"] [data-realms-game] > button {
+  left: 22px;
+  right: auto;
+  top: 70px;
+  width: 44px;
+  height: 44px;
+  z-index: 30;
+}
+[data-game-view="alchemist-atelier"] .realms-playfield {
+  padding: 66px 22px max(14px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="alchemist-atelier"] .realms-playfield > div {
+  max-width: 1040px;
+  gap: 14px;
+}
+[data-game-view="alchemist-atelier"] .realms-stage {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+[data-game-view="alchemist-atelier"] .realms-well {
+  padding: 12px !important;
+  border: 1px solid #c6ad65;
+  border-radius: 18px !important;
+  box-shadow:
+    0 0 0 4px #09271f,
+    0 0 0 5px #a58c48,
+    0 18px 50px #000a !important;
+}
+[data-game-view="alchemist-atelier"] .realms-reel-grid {
+  width: min(720px, calc(100cqw - 28px), calc((100cqh - 28px) * 1.2)) !important;
+  max-height: none !important;
+  gap: 5px;
+}
+.atelier-console {
+  flex: none;
+  position: relative;
+  width: 100%;
+  color: var(--atelier-ink);
+  background: linear-gradient(145deg, #183e32f5, #061c18fa 65%);
+  border: 1px solid #b79e5b;
+  border-radius: 20px;
+  padding: 0 20px;
+  box-shadow:
+    inset 0 1px #f4e2a332,
+    0 15px 40px #0008;
+}
+.atelier-console button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+.atelier-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.atelier-console button:focus-visible {
+  outline: 3px solid #fff0b7;
+  outline-offset: 3px;
+}
+.atelier-console button:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+.atelier-console button:not(:disabled):active {
+  transform: translateY(1px);
+}
+.atelier-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px;
+  align-items: center;
+  min-height: 62px;
+  border-bottom: 1px solid #a28e4d42;
+  gap: 16px;
+}
+.atelier-ledger > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+.atelier-console span {
+  white-space: nowrap;
+}
+.atelier-ledger span,
+.atelier-stake__value > span {
+  color: #c1c9b5;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+}
+.atelier-console strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.atelier-ledger [data-winning="true"] strong {
+  color: #f5dc8c;
+}
+.atelier-info {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  color: #daca94;
+}
+.atelier-actions {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(130px, 0.8fr) 112px minmax(140px, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 14px 0 6px;
+}
+.atelier-stake {
+  display: grid;
+  grid-template-columns: 44px minmax(60px, 1fr) 44px;
+  align-items: center;
+  border: 1px solid #a891534f;
+  border-radius: 12px;
+  background: #041b17;
+  min-width: 0;
+}
+.atelier-stake > button {
+  min-height: 54px;
+  display: grid;
+  place-items: center;
+}
+.atelier-stake__value {
+  gap: 3px;
+  align-content: center;
+}
+.atelier-stake__value strong {
+  font-size: 18px;
+  max-width: 100%;
+}
+.atelier-bonus {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  border: 1px solid #bda565;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #576146, #243d2b);
+  color: #f7e5ad;
+}
+.atelier-bonus span {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 11px;
+}
+.atelier-bonus strong {
+  font-size: 15px;
+}
+.atelier-spin {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border-radius: 50%;
+  border: 3px solid #edd793;
+  outline: 1px solid #9c7b36;
+  outline-offset: 4px;
+  background: radial-gradient(circle at 40% 25%, #65bd7b, #216347 58%, #0b3528);
+  color: #fff4c9;
+  box-shadow:
+    inset 0 0 0 4px #ffffff0c,
+    0 7px 24px #0007,
+    0 0 24px #53c78c22;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.atelier-spin span {
+  font-size: 13px;
+}
+.atelier-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.atelier-modes button {
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #9ca77955;
+  border-radius: 12px;
+  background: #183c30;
+  color: #d4dfc6;
+}
+.atelier-modes button[aria-pressed="true"] {
+  border-color: #eed692;
+  color: #ffe7a0;
+  background: #456342;
+  box-shadow: inset 0 0 12px #ccdf7320;
+}
+.atelier-status {
+  min-height: 27px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #b9c8ae;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+[role="dialog"]:has([data-game-view="alchemist-atelier"]) > div:has(> [aria-label="Close game"]) {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+}
+[role="dialog"]:has([data-game-view="alchemist-atelier"]) [aria-label="Close game"] {
+  border-color: #c4a75f88;
+  background: #0c2925e8;
+  color: #f0dca1;
+  border-radius: 12px;
+}
+@container (max-width:700px) {
+  .atelier-identity {
+    left: 16px;
+    top: 12px;
+  }
+  .atelier-identity__eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.16em;
+  }
+  .atelier-identity h1 {
+    font-size: 23px;
+  }
+  [data-game-view="alchemist-atelier"] .realms-playfield {
+    padding: 66px 12px max(20px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="alchemist-atelier"] .realms-playfield > div {
+    gap: 16px;
+  }
+  [data-game-view="alchemist-atelier"] [data-realms-game] > button {
+    top: 14px;
+    left: auto;
+    right: 68px;
+  }
+  .atelier-console {
+    border-radius: 17px;
+    padding: 0 12px;
+  }
+  .atelier-ledger {
+    min-height: 64px;
+    gap: 8px;
+    grid-template-columns: 1.2fr 1fr 36px;
+  }
+  .atelier-ledger > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .atelier-ledger strong {
+    font-size: 18px;
+    max-width: 100%;
+  }
+  .atelier-ledger span {
+    font-size: 9px;
+  }
+  .atelier-actions {
+    grid-template-columns: minmax(0, 1fr) 94px minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 0 4px;
+  }
+  .atelier-stake {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    grid-template-columns: 44px 1fr 44px;
+  }
+  .atelier-stake > button {
+    min-height: 44px;
+  }
+  .atelier-stake__value {
+    display: flex !important;
+    gap: 12px;
+  }
+  .atelier-bonus {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 70px;
+    gap: 4px;
+  }
+  .atelier-bonus > svg {
+    display: none;
+  }
+  .atelier-bonus span {
+    font-size: 10px;
+    text-align: center;
+  }
+  .atelier-bonus strong {
+    font-size: 13px;
+  }
+  .atelier-spin {
+    grid-column: 2;
+    grid-row: 2;
+    width: 88px;
+    height: 88px;
+    justify-self: center;
+  }
+  .atelier-spin svg {
+    width: 26px;
+    height: 26px;
+  }
+  .atelier-spin span {
+    font-size: 11px;
+  }
+  .atelier-modes {
+    grid-column: 3;
+    grid-row: 2;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .atelier-modes button {
+    min-height: 39px;
+    flex-direction: row;
+    gap: 5px;
+    font-size: 10px;
+  }
+  .atelier-modes svg {
+    width: 16px;
+  }
+  .atelier-status {
+    font-size: 9px;
+    min-height: 29px;
+    letter-spacing: 0.02em;
+  }
+}
+@container (max-height:500px) and (min-width:600px) {
+  .atelier-identity {
+    top: 8px;
+    left: 16px;
+    height: 38px;
+  }
+  .atelier-identity h1 {
+    font-size: 20px;
+  }
+  .atelier-identity__eyebrow {
+    font-size: 7px;
+  }
+  [data-game-view="alchemist-atelier"] [data-realms-game] > button {
+    top: 8px;
+    left: auto;
+    right: 70px;
+  }
+  [data-game-view="alchemist-atelier"] .realms-playfield {
+    padding: 53px 16px max(12px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="alchemist-atelier"] .realms-playfield > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 20px;
+  }
+  [data-game-view="alchemist-atelier"] .realms-stage {
+    height: 100%;
+  }
+  .atelier-console {
+    padding: 0 12px;
+    align-self: center;
+  }
+  .atelier-ledger {
+    min-height: 55px;
+    grid-template-columns: 1fr 1fr 32px;
+    gap: 4px;
+  }
+  .atelier-ledger > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+  .atelier-ledger strong {
+    font-size: 16px;
+  }
+  .atelier-ledger span {
+    font-size: 8px;
+  }
+  .atelier-actions {
+    grid-template-columns: 1fr 86px 1fr;
+    gap: 9px;
+    padding: 10px 0 4px;
+  }
+  .atelier-stake {
+    grid-column: 1 / 4;
+    grid-row: 1;
+  }
+  .atelier-stake > button {
+    min-height: 44px;
+  }
+  .atelier-stake__value {
+    display: flex !important;
+    gap: 10px;
+  }
+  .atelier-bonus {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 68px;
+  }
+  .atelier-bonus > svg {
+    display: none;
+  }
+  .atelier-bonus span {
+    text-align: center;
+    font-size: 9px;
+  }
+  .atelier-bonus strong {
+    font-size: 12px;
+  }
+  .atelier-spin {
+    grid-column: 2;
+    grid-row: 2;
+    width: 80px;
+    height: 80px;
+    justify-self: center;
+  }
+  .atelier-spin span {
+    font-size: 10px;
+  }
+  .atelier-spin svg {
+    width: 25px;
+    height: 25px;
+  }
+  .atelier-modes {
+    grid-column: 3;
+    grid-row: 2;
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .atelier-modes button {
+    min-height: 38px;
+    flex-direction: row;
+    gap: 4px;
+    font-size: 9px;
+  }
+  .atelier-modes svg {
+    width: 14px;
+  }
+  .atelier-status {
+    font-size: 8px;
+    letter-spacing: 0;
+    min-height: 24px;
+  }
+}
+/* On portrait screens, keep board and console together instead of stretching the stage. */
+@container (max-width:700px) and (min-height:501px) {
+  [data-game-view="alchemist-atelier"] .realms-playfield > div {
+    justify-content: center;
+  }
+  [data-game-view="alchemist-atelier"] .realms-stage {
+    flex: none;
+    container-type: inline-size;
+  }
+  [data-game-view="alchemist-atelier"] .realms-reel-grid {
+    width: min(720px, calc(100cqw - 28px), calc((100cqh - 392px) * 1.2)) !important;
+  }
+}
+.atelier-modes button {
+  min-height: 44px;
+}
+@container (max-width:700px) {
+  .atelier-modes button {
+    min-height: 44px;
+  }
+}
+@container (max-height:500px) and (min-width:600px) {
+  .atelier-modes button {
+    min-height: 44px;
+  }
+}
+/* Keep modal dismiss targets above titles on compact screens. */
+[data-game-view="alchemist-atelier"] button[aria-label="Close"] {
+  z-index: 5;
+  min-width: 44px;
+  min-height: 44px;
+}
+[data-game-view="alchemist-atelier"] .fixed h3 {
+  padding-inline: 28px;
+}
+@container (max-width:360px) {
+  .atelier-identity h1 {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .atelier-identity__eyebrow {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+  }
+}

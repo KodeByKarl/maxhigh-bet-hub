@@ -1,0 +1,513 @@
+/* Cosmic Koi cabinet: a staggered "brick" of controls with a fish-scale texture.
+   Row 1: Bet (wide) · Buy Bonus. Row 2: Auto over Settings (narrow) · SPIN (wide, scaled like a koi).
+   The two rows break on different lines so the whole thing reads as a swimming S-curve. Readout on top.
+   Scale-patterned tiles on the board. One border on the board. No panel behind the controls. */
+[data-game-view="cosmic-koi"] {
+  --koi-orange: #fb923c;
+  --koi-orange-hi: #fed7aa;
+  --koi-cream: #ffedd5;
+  --koi-ink: #1c0d06;
+  container-type: size;
+  color: #fff4e8;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+.koi-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.koi-identity__brand {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #fdba74;
+  text-shadow: 0 1px 4px #000;
+}
+.koi-identity h1 {
+  margin: 0;
+  font-size: clamp(20px, 6.4cqw, 32px);
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff4e8;
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.koi-identity h1 span {
+  color: var(--koi-orange);
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="cosmic-koi"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a0b05d9;
+}
+[data-game-modal="cosmic-koi"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="cosmic-koi"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a0b05d9;
+}
+body:has(.bb-close) [data-game-modal="cosmic-koi"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="cosmic-koi"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + controls are one group, centred. The board is the biggest thing on screen. */
+[data-game-view="cosmic-koi"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="cosmic-koi"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="cosmic-koi"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Tiles are flat rounded squares with a faint fish-scale texture. */
+[data-game-view="cosmic-koi"] .realms-well {
+  padding: 4px !important;
+  border: 1px solid #fb923c99;
+  border-radius: 20px !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background: linear-gradient(170deg, #2a1208ef, #100602f7 60%, #231007ef) !important;
+  box-shadow:
+    0 14px 40px #000a,
+    0 0 30px #fb923c1c !important;
+}
+[data-game-view="cosmic-koi"] .realms-well::before,
+[data-game-view="cosmic-koi"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="cosmic-koi"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 20px),
+    600px,
+    calc((100cqh - 74px - 12px - 218px - 12px - 12px) * 1.2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+[data-game-view="cosmic-koi"][data-board="glass"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 18% !important;
+  background-color: #1b0d06 !important;
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 56%, #fb923c26 58% 62%, transparent 64%),
+    radial-gradient(circle at 0% 50%, transparent 56%, #fb923c1a 58% 62%, transparent 64%),
+    radial-gradient(circle at 100% 50%, transparent 56%, #fb923c1a 58% 62%, transparent 64%) !important;
+  background-size: 18px 12px !important;
+  background-repeat: repeat !important;
+}
+[data-game-view="cosmic-koi"][data-board="glass"] [data-gs-board] img {
+  scale: 1.04;
+}
+
+/* Console: readout / row 1 / row 2. */
+.koi-console {
+  position: relative;
+  display: grid;
+  grid-template-rows: 44px 60px 96px;
+  row-gap: 9px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.koi-console::before,
+.koi-console::after {
+  display: none !important;
+}
+.koi-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s;
+}
+.koi-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.koi-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.koi-console button:focus-visible {
+  outline: 2px solid #fff4e8;
+  outline-offset: 3px;
+}
+.koi-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.koi-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.koi-meter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  justify-items: center;
+  text-align: center;
+}
+.koi-meter > span,
+.koi-bet > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fdba74;
+}
+.koi-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(16px, 5.2cqw, 22px);
+  letter-spacing: -0.01em;
+}
+.koi-meter[data-winning="true"] strong {
+  color: var(--koi-orange-hi);
+}
+/* Brick: row 1 splits 60/40, row 2 splits 40/60. */
+.koi-row {
+  display: grid;
+  gap: 8px;
+  grid-template-rows: minmax(0, 1fr);
+}
+.koi-row--top {
+  grid-template-columns: 3fr 2fr;
+}
+.koi-row--main {
+  grid-template-columns: 2fr 3fr;
+}
+.koi-bet,
+.koi-bonus,
+.koi-auto,
+.koi-settings-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #fb923c55;
+  border-radius: 999px;
+  background: #1a0b05f2;
+  color: #ffe9d4;
+  box-shadow: 0 4px 14px #0009;
+}
+.koi-bet strong {
+  font-size: 20px;
+  color: #fff;
+}
+.koi-bet > svg {
+  color: #fdba74;
+}
+.koi-bonus {
+  border-color: #fb923caa;
+  color: var(--koi-orange);
+}
+.koi-bonus > span {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.koi-bonus strong {
+  font-size: 16px;
+  color: #fff4e8;
+}
+.koi-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+.koi-auto,
+.koi-settings-toggle {
+  font-size: 13px;
+  font-weight: 700;
+}
+.koi-auto[aria-pressed="true"],
+.koi-settings-toggle[aria-expanded="true"] {
+  background: var(--koi-orange);
+  color: var(--koi-ink);
+}
+.koi-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--koi-orange-hi);
+  box-shadow: 0 0 6px var(--koi-orange);
+}
+/* The big SPIN: orange with a koi-scale texture. */
+.koi-spin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ffe1c2;
+  border-radius: 34px;
+  color: var(--koi-ink);
+  background:
+    radial-gradient(circle at 50% 100%, transparent 56%, #ffffff30 58% 62%, transparent 64%) 0 0 / 22px 14px,
+    radial-gradient(circle at 0% 50%, transparent 56%, #ffffff24 58% 62%, transparent 64%) 0 0 / 22px 14px,
+    radial-gradient(circle at 100% 50%, transparent 56%, #ffffff24 58% 62%, transparent 64%) 0 0 / 22px 14px,
+    linear-gradient(180deg, #ffc58a 0%, #fb923c 48%, #c2410c 100%);
+  box-shadow:
+    inset 0 2px 3px #fff1e0cc,
+    inset 0 -6px 12px #7c2d1288,
+    0 6px 18px #000a,
+    0 0 30px #fb923c55;
+}
+.koi-spin > span {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.koi-spin[data-active="true"] > svg {
+  animation: koi-swim 1.1s ease-in-out infinite alternate;
+}
+@keyframes koi-swim {
+  from {
+    translate: -8px 0;
+    rotate: -8deg;
+  }
+  to {
+    translate: 8px 0;
+    rotate: 8deg;
+  }
+}
+.koi-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  bottom: 106px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #fb923c88;
+  border-radius: 22px;
+  background: #170a04;
+  box-shadow: 0 12px 35px #000c;
+}
+.koi-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: #fff4e8;
+  font-size: 15px;
+  font-weight: 600;
+}
+.koi-settings button[aria-pressed="true"] {
+  background: #7c3612;
+}
+.koi-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.koi-console[data-slot-deck="cosmic-koi"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].koi-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.koi-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #fb923c66;
+  border-radius: 999px;
+  background: #170a04d9;
+  color: #f4d6bc;
+  font:
+    700 11px/1.3 "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.koi-toast__pill[data-kind="win"] {
+  border-color: #fdba74dd;
+  color: #fed7aa;
+}
+[data-sonner-toaster]:has(.koi-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.koi-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+@container (max-width: 340px) {
+  .koi-bet strong {
+    font-size: 17px;
+  }
+  .koi-bonus strong {
+    font-size: 14px;
+  }
+  .koi-bonus {
+    gap: 6px;
+  }
+}
+
+/* Landscape phones: board left, console right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .koi-identity {
+    top: 10px;
+  }
+  .koi-identity h1 {
+    font-size: 21px;
+  }
+  [data-game-view="cosmic-koi"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="cosmic-koi"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .koi-console {
+    max-width: none;
+    grid-template-rows: 38px 54px 100px;
+  }
+  .koi-meter strong {
+    font-size: 16px;
+  }
+  .koi-settings {
+    bottom: 108px;
+  }
+  [data-game-view="cosmic-koi"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 340px - 14px - 12px),
+      calc((100cqh - 58px - 8px - 12px) * 1.2)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="cosmic-koi"] .koi-console {
+    grid-template-rows: 32px 48px 98px;
+    row-gap: 6px;
+  }
+  [data-game-view="cosmic-koi"] .koi-spin > svg {
+    width: 28px;
+    height: 28px;
+  }
+  [data-game-view="cosmic-koi"] .koi-meter strong {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .koi-spin[data-active="true"] > svg {
+    animation: none;
+  }
+  .koi-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="cosmic-koi"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="cosmic-koi"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="cosmic-koi"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="cosmic-koi"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="cosmic-koi"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="cosmic-koi"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="cosmic-koi"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="cosmic-koi"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="cosmic-koi"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="cosmic-koi"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

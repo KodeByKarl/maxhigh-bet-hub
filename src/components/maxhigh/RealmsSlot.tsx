@@ -3,6 +3,7 @@ import "./realms/abyssal-pearls.css";
 import { CosmicControls } from "./comet-carnival/CosmicControls";
 import { CaptainConsole } from "./lighthouse-loot/CaptainConsole";
 import { MoonjellyPod } from "./moonjelly-bay/MoonjellyPod";
+import { ObservatoryConsole } from "./starfall-sanctum/ObservatoryConsole";
 import { CometIdentity } from "./comet-carnival/CometIdentity";
 import "./realms/illustrated-reels.css";
 /**
@@ -104,30 +105,47 @@ function preloadAssets(urls: string[]) {
   }
 }
 
-/** Compact presentation notifications for the redesigned Realms cabinets. */
+/** Games that use the one-line mini toast; the value is the CSS class prefix (`<prefix>-toast`, `<prefix>-toast__pill`). */
 const MINI_TOAST_PREFIX: Record<string, string | undefined> = {
-  "magma-anvil": "ma",
-  "monarch-meadow": "mm",
-  "monsoon-grove": "mg",
-  "moonwell-mysteries": "mw",
-  "nebula-nomads": "nn",
-  "northwind-narwhal": "nw",
-  "obsidian-oracle": "oo",
-  "orchid-oasis": "oc",
-  "persian-peacock": "pp",
-  "polar-prism": "pr",
-  "potion-parlor": "pz",
-  "rocket-rendezvous": "rv",
-  "salamander-sun": "ss",
-  "saturn-rings": "sn",
-  "shogun-sakura": "sk",
-  "snowglobe-sorcery": "sg",
-  "stag-spirit-glade": "stg",
-  "steamforge-express": "se",
-  "tarot-twilight": "tt",
-  "tesla-tower": "ts",
-  "thunderbird-totem": "tb",
   "tortoise-treasury": "tr",
+  "thunderbird-totem": "tb",
+  "tesla-tower": "ts",
+  "tarot-twilight": "tt",
+  "steamforge-express": "se",
+  "stag-spirit-glade": "stg",
+  "snowglobe-sorcery": "sg",
+  "shogun-sakura": "sk",
+  "ashfall-citadel": "ashfall",
+  "asteroid-miners": "am",
+  "babylon-gardens": "bab",
+  "brass-zeppelin": "zep",
+  "canopy-kingdom": "can",
+  "celtic-clover-court": "cel",
+  "cinder-crown": "cin",
+  "constellation-keep": "con",
+  "cosmic-koi": "koi",
+  "crane-pavilion": "cra",
+  "firefly-hollow": "fh",
+  "frostbound-fjord": "ff",
+  "gearspring-gala": "gs",
+  "glacier-glyphs": "gg",
+  "hexbound-library": "hx",
+  "magma-anvil": "ma",
+  "saturn-rings": "sn",
+  "salamander-sun": "ss",
+  "rocket-rendezvous": "rv",
+  "potion-parlor": "pz",
+  "polar-prism": "pr",
+  "persian-peacock": "pp",
+  "orchid-oasis": "oc",
+  "obsidian-oracle": "oo",
+  "northwind-narwhal": "nw",
+  "nebula-nomads": "nn",
+  "moonwell-mysteries": "mw",
+  "monsoon-grove": "mg",
+  "monarch-meadow": "mm",
+  "hummingbird-haven": "hb",
+  "clockwork-cache": "cw",
 };
 
 export function RealmsSlot({ gameId }: { gameId?: string; gameName?: string }) {
@@ -1110,7 +1128,9 @@ function RealmsTable({ def }: { def: RealmsGameDef }) {
         ? CaptainConsole
         : gameId === "moonjelly-bay"
           ? MoonjellyPod
-          : SlotControlDeck;
+          : gameId === "starfall-sanctum"
+            ? ObservatoryConsole
+            : SlotControlDeck;
 
   const displayWin = dropTotal > 0 ? dropTotal : inFree ? fsSessionWin : lastWin;
   const showTumbleBadge = tumbleStepWin > 0 && (phase === "glow" || phase === "popping");

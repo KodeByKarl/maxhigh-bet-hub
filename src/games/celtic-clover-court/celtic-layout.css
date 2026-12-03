@@ -1,0 +1,487 @@
+/* Celtic Clover Court cabinet: a "belt".
+   Bet · SPIN · Bonus are three joined segments of ONE pill (shared outline, hairline dividers, spin segment filled).
+   Auto and Settings sit under it as two half-width pills. Checkered court-floor tiles on the board. One border on the board. */
+[data-game-view="celtic-clover-court"] {
+  --cel-gold: #d9b95e;
+  --cel-gold-hi: #f6e3a1;
+  --cel-green: #22c55e;
+  --cel-ink: #04150a;
+  container-type: size;
+  color: #f1f7ea;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+}
+.cel-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.cel-identity__brand {
+  font:
+    italic 600 10px/1 Georgia,
+    serif;
+  letter-spacing: 0.12em;
+  color: #9fe3b4;
+  text-shadow: 0 1px 4px #000;
+}
+.cel-identity h1 {
+  margin: 0;
+  font-size: clamp(15px, 4.3cqw, 26px);
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cel-gold-hi);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="celtic-clover-court"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #05200ed9;
+}
+[data-game-modal="celtic-clover-court"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="celtic-clover-court"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #05200ed9;
+}
+body:has(.bb-close) [data-game-modal="celtic-clover-court"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="celtic-clover-court"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + controls are one group, centred. The board is the biggest thing on screen. */
+[data-game-view="celtic-clover-court"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="celtic-clover-court"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="celtic-clover-court"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Inside, flush checkered tiles with no lines. */
+[data-game-view="celtic-clover-court"] .realms-well {
+  padding: 3px !important;
+  border: 1px solid #d9b95eb3;
+  border-radius: 10px !important;
+  clip-path: none !important;
+  background: #06180bf7 !important;
+  box-shadow: 0 14px 40px #000a !important;
+}
+[data-game-view="celtic-clover-court"] .realms-well::before,
+[data-game-view="celtic-clover-court"] .realms-well::after {
+  display: none !important;
+}
+/* 7 columns (odd) => alternating children make a true checkerboard. Tiles are 7:5 so the board is tall. */
+[data-game-view="celtic-clover-court"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 18px),
+    600px,
+    calc((100cqh - 74px - 12px - 204px - 12px - 12px) * 1.4)
+  ) !important;
+  aspect-ratio: 7 / 5 !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+[data-game-view="celtic-clover-court"][data-board="slab"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: #0d2a14 !important;
+}
+[data-game-view="celtic-clover-court"][data-board="slab"] [data-gs-board] > *:nth-child(even) {
+  background-color: #123a1c !important;
+}
+
+/* The belt stack: readout / belt / foot. */
+.cel-console {
+  position: relative;
+  display: grid;
+  grid-template-rows: 44px 88px 52px;
+  row-gap: 9px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.cel-console::before,
+.cel-console::after {
+  display: none !important;
+}
+.cel-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s;
+}
+.cel-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cel-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.cel-console button:focus-visible {
+  outline: 2px solid #fff6d2;
+  outline-offset: -4px;
+}
+.cel-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cel-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.cel-meter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  justify-items: center;
+  text-align: center;
+}
+.cel-meter > span,
+.cel-bet > span,
+.cel-bonus > span {
+  font:
+    italic 700 11px/1 Georgia,
+    serif;
+  letter-spacing: 0.1em;
+  color: #b9dcb5;
+}
+.cel-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(16px, 5.2cqw, 22px);
+  letter-spacing: -0.01em;
+}
+.cel-meter[data-winning="true"] strong {
+  color: var(--cel-gold-hi);
+}
+.cel-belt {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  overflow: hidden;
+  border: 1px solid #d9b95ecc;
+  border-radius: 44px;
+  background: #07200ff2;
+  box-shadow: 0 6px 18px #000a;
+}
+.cel-bet,
+.cel-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: #f1f7ea;
+}
+.cel-bet {
+  border-right: 1px solid #d9b95e55;
+  padding-left: 8px;
+}
+.cel-bonus {
+  border-left: 1px solid #d9b95e55;
+  padding-right: 8px;
+}
+.cel-bet strong,
+.cel-bonus strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #fff8dc;
+}
+.cel-bet > svg {
+  position: absolute;
+  opacity: 0;
+}
+.cel-bonus > span {
+  color: var(--cel-gold);
+}
+.cel-spin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  background: linear-gradient(180deg, #5df08c 0%, #22c55e 50%, #138a3d 100%);
+  color: var(--cel-ink);
+  box-shadow:
+    inset 0 2px 3px #eafff0cc,
+    inset 0 -5px 10px #0a4a2299;
+}
+.cel-spin > span {
+  font:
+    800 16px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.cel-spin[data-active="true"] > svg {
+  animation: cel-turn 3.2s linear infinite;
+}
+@keyframes cel-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.cel-foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.cel-auto,
+.cel-settings-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #d9b95e66;
+  border-radius: 26px;
+  background: #07200ff2;
+  color: #e8f2de;
+  font:
+    700 14px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  box-shadow: 0 4px 14px #0009;
+}
+.cel-auto[aria-pressed="true"],
+.cel-settings-toggle[aria-expanded="true"] {
+  background: var(--cel-gold);
+  color: var(--cel-ink);
+}
+.cel-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cel-green);
+  box-shadow: 0 0 6px var(--cel-green);
+}
+.cel-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  bottom: 62px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #d9b95e77;
+  border-radius: 18px;
+  background: #04150a;
+  box-shadow: 0 12px 35px #000c;
+}
+.cel-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: #f1f7ea;
+  font:
+    600 15px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.cel-settings button[aria-pressed="true"] {
+  background: #1d5a2b;
+}
+.cel-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.cel-console[data-slot-deck="celtic-clover-court"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].cel-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.cel-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #d9b95e55;
+  border-radius: 999px;
+  background: #04150ad9;
+  color: #cfe3c6;
+  font:
+    700 11px/1.3 "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cel-toast__pill[data-kind="win"] {
+  border-color: #d9b95ecc;
+  color: #f6e3a1;
+}
+[data-sonner-toaster]:has(.cel-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.cel-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+@container (max-width: 340px) {
+  .cel-bet strong,
+  .cel-bonus strong {
+    font-size: 16px;
+  }
+}
+
+/* Landscape phones: board left, belt right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .cel-identity {
+    top: 10px;
+  }
+  .cel-identity h1 {
+    font-size: 19px;
+  }
+  [data-game-view="celtic-clover-court"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="celtic-clover-court"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .cel-console {
+    max-width: none;
+    grid-template-rows: 40px 80px 48px;
+  }
+  .cel-meter strong {
+    font-size: 16px;
+  }
+  .cel-settings {
+    bottom: 58px;
+  }
+  [data-game-view="celtic-clover-court"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 330px - 14px - 12px),
+      calc((100cqh - 58px - 8px - 12px) * 1.4)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="celtic-clover-court"] .cel-console {
+    grid-template-rows: 32px 66px 46px;
+    row-gap: 6px;
+  }
+  [data-game-view="celtic-clover-court"] .cel-spin > svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cel-spin[data-active="true"] > svg {
+    animation: none;
+  }
+  .cel-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="celtic-clover-court"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="celtic-clover-court"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="celtic-clover-court"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="celtic-clover-court"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="celtic-clover-court"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="celtic-clover-court"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="celtic-clover-court"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="celtic-clover-court"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="celtic-clover-court"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="celtic-clover-court"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

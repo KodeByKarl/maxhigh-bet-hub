@@ -662,3 +662,78 @@ body:has(.bb-close) [data-game-modal="snowglobe-sorcery"] [data-realms-game] > b
 [data-game-view="snowglobe-sorcery"] div:has(> h3) > button[aria-label="Close"] {
   z-index: 1;
 }
+
+/* COMPLETE SPIN ENCLOSURE IMAGE — frame, housing and press surface are all in the raster. */
+[data-game-view="snowglobe-sorcery"] .sg-spin-mount {
+  position: relative;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin-mount::before,
+[data-game-view="snowglobe-sorcery"] .sg-spin-mount::after {
+  display: none !important;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+  mask: none !important;
+  filter: none;
+  animation: none !important;
+  overflow: visible;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin::before,
+[data-game-view="snowglobe-sorcery"] .sg-spin::after {
+  display: none !important;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin .sg-spin__art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  animation: none !important;
+  filter: none;
+  transform: none;
+  rotate: none;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin .sg-spin__label {
+  position: absolute;
+  inset: 74% 12% 8%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: #fff6e5;
+  font:
+    800 clamp(10px, 2.8cqw, 14px)/1.1 "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px 3px #000,
+    0 0 5px #000b;
+  pointer-events: none;
+}
+[data-game-view="snowglobe-sorcery"] .sg-spin[data-state="busy"] .sg-spin__art {
+  filter: brightness(0.85);
+}

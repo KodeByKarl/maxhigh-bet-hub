@@ -1,0 +1,522 @@
+/* Hexbound Library: warm parchment, obsidian glass and restrained arcane gold. */
+[data-game-view="hexbound-library"] {
+  --hx-gold: #e7b861;
+  --hx-gold-hi: #fff0c5;
+  --hx-parch: #f3e3bf;
+  --hx-violet: #c4b5fd;
+  --hx-ink: #160e0b;
+  --hx-dock-w: 310px;
+  container-type: size;
+  color: var(--hx-parch);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.hx-identity {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: 20px;
+  right: 120px;
+  z-index: 25;
+  display: grid;
+  gap: 6px;
+  pointer-events: none;
+}
+.hx-identity__brand {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #d4bfa0;
+  text-shadow: 0 2px 8px #000;
+}
+.hx-identity h1 {
+  margin: 0;
+  font:
+    600 clamp(20px, 6cqw, 32px)/1.05 Georgia,
+    serif;
+  color: var(--hx-gold-hi);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px #000;
+}
+.hx-identity h1 span {
+  display: block;
+  color: var(--hx-gold);
+}
+[data-game-view="hexbound-library"] [data-realms-game] > button {
+  top: max(20px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #160e0bd9;
+  border: 1px solid #e7b86155;
+}
+[data-game-modal="hexbound-library"] > div:has(> button[aria-label="Close game"]) {
+  top: max(20px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="hexbound-library"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #160e0bd9;
+  border: 1px solid #e7b86155;
+}
+body:has(.bb-close)
+  [data-game-modal="hexbound-library"]
+  > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="hexbound-library"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-game-view="hexbound-library"] .realms-playfield {
+  padding: 100px 16px max(20px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="hexbound-library"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="hexbound-library"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+[data-game-view="hexbound-library"] .realms-well {
+  padding: 12px !important;
+  margin-inline: auto;
+  border: 1px solid #e7b86166;
+  border-radius: 22px !important;
+  clip-path: none !important;
+  mask: none !important;
+  background: linear-gradient(150deg, #302019f2, #110d13f5 65%, #251b20f2) !important;
+  box-shadow:
+    inset 0 1px 0 #fff0c522,
+    0 16px 40px #0008 !important;
+}
+[data-game-view="hexbound-library"] .realms-well::before,
+[data-game-view="hexbound-library"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="hexbound-library"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 58px),
+    640px,
+    calc((100cqh - 100px - 20px - 290px - 22px - 26px) * 1.4)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: clamp(4px, 1.4cqw, 10px) !important;
+}
+[data-game-view="hexbound-library"] .realms-reel-cell {
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50% !important;
+  clip-path: none;
+  border: 1px solid #e7b86138;
+  background-color: #2b2020 !important;
+  background-image: radial-gradient(
+    circle at 35% 18%,
+    #ffe5b522,
+    #ad7b4508 50%,
+    #0c081688
+  ) !important;
+}
+[data-game-view="hexbound-library"] .realms-reel-cell:not([data-winning="true"]) {
+  box-shadow:
+    inset 0 1px 2px #fff0c526,
+    inset 0 -3px 8px #0005 !important;
+}
+[data-game-view="hexbound-library"] .realms-reel-cell[data-winning="true"] {
+  border-color: #fff0c5;
+  background-color: #69412d !important;
+}
+[data-game-view="hexbound-library"] .realms-reel-art {
+  inset: 5%;
+}
+[data-game-view="hexbound-library"] .realms-reel-cell img {
+  scale: 1;
+}
+.hx-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 108px;
+  grid-template-rows: 58px 48px 52px 52px;
+  grid-template-areas: "ledger ledger ledger" "bet bet bet" "turbo auto spin" "bonus info spin";
+  gap: 10px;
+  padding: 12px;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  isolation: isolate;
+  border: 1px solid #e7b86133;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #241a18e8, #100d16ed);
+  box-shadow:
+    inset 0 1px 0 #fff0c514,
+    0 16px 36px #0006;
+}
+.hx-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.hx-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.hx-console button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.hx-console button:focus-visible {
+  outline: 2px solid var(--hx-gold-hi);
+  outline-offset: 3px;
+}
+.hx-console strong,
+.hx-console em {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-style: normal;
+}
+.hx-ledger {
+  grid-area: ledger;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 4px 2px 12px;
+  border-bottom: 1px solid #e7b86133;
+}
+.hx-ledger__sigil {
+  display: none;
+}
+.hx-meter {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+.hx-meter[data-meter="win"] {
+  text-align: right;
+  border-left: 1px solid #e7b86126;
+  padding-left: 10px;
+}
+.hx-meter > span,
+.hx-bet__value > span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #c9b38c;
+}
+.hx-meter strong {
+  font-size: clamp(15px, 4.5cqw, 21px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff1d6;
+}
+.hx-meter[data-winning="true"] strong {
+  color: var(--hx-gold);
+}
+.hx-bet {
+  grid-area: bet;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+}
+.hx-step,
+.hx-bet__value,
+.hx-chip {
+  border: 1px solid #e7b86144;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #3b2921, #211820);
+  color: var(--hx-parch);
+  box-shadow: inset 0 1px 0 #fff0c514;
+}
+.hx-step {
+  display: grid;
+  place-items: center;
+  color: var(--hx-gold);
+}
+.hx-bet__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-color: #e7b86188;
+}
+.hx-bet__value strong {
+  font-size: 17px;
+  line-height: 1;
+}
+.hx-side {
+  display: contents;
+}
+.hx-turbo {
+  grid-area: turbo;
+}
+.hx-auto {
+  grid-area: auto;
+}
+.hx-bonus {
+  grid-area: bonus;
+}
+.hx-info {
+  grid-area: info;
+}
+.hx-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+}
+.hx-chip > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--hx-violet);
+}
+.hx-chip > span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hx-chip > em {
+  font-size: 10px;
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--hx-gold-hi);
+}
+.hx-turbo[aria-pressed="true"],
+.hx-auto[aria-pressed="true"] {
+  border-color: var(--hx-gold);
+  background: #634327;
+}
+.hx-bonus {
+  border-color: #a78bfa66;
+  background: linear-gradient(145deg, #39273e, #211820);
+}
+.hx-spin {
+  grid-area: spin;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 108px;
+  height: 108px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff0c5;
+  background: transparent;
+  filter: drop-shadow(0 6px 12px #0009);
+}
+.hx-spin__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hx-spin > span {
+  position: absolute;
+  bottom: 20%;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px 4px #160e0b,
+    0 0 6px #160e0b;
+}
+.hx-spin > svg {
+  position: absolute;
+  top: 36%;
+  left: 39%;
+  filter: drop-shadow(0 1px 4px #000);
+}
+.hx-spin[data-state="busy"] .hx-spin__art {
+  animation: hx-turn 3s linear infinite;
+}
+.hx-spin[data-state="free"] .hx-spin__art {
+  filter: hue-rotate(20deg);
+}
+@keyframes hx-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+[data-sonner-toast].hx-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.hx-toast__pill {
+  padding: 4px 12px;
+  border: 1px solid #e7b86166;
+  border-radius: 999px;
+  background: #160e0be6;
+  color: #fff0c5;
+  font:
+    600 11px/1.3 "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-sonner-toaster]:has(.hx-toast) {
+  --offset-top: 90px !important;
+  --mobile-offset-top: 90px !important;
+}
+@container (max-width:350px) {
+  .hx-console {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hx-spin {
+    width: 96px;
+    height: 96px;
+  }
+}
+@container (orientation:landscape) and (max-height:600px) {
+  .hx-identity {
+    top: 12px;
+  }
+  .hx-identity h1 {
+    font-size: 20px;
+  }
+  .hx-identity h1 span {
+    display: inline;
+  }
+  [data-game-view="hexbound-library"] .realms-playfield {
+    padding: 58px 16px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="hexbound-library"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) var(--hx-dock-w);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 1100px;
+  }
+  .hx-console {
+    grid-template-rows: 42px 44px 44px 44px;
+    gap: 6px 8px;
+    padding: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 92px;
+  }
+  .hx-spin {
+    width: 92px;
+    height: 92px;
+  }
+  .hx-ledger {
+    padding-bottom: 6px;
+  }
+  .hx-meter {
+    gap: 2px;
+  }
+  .hx-meter strong {
+    font-size: 16px;
+  }
+  .hx-meter > span {
+    font-size: 8px;
+  }
+  .hx-bet {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+  .hx-chip {
+    gap: 1px;
+    padding: 2px;
+  }
+  [data-game-view="hexbound-library"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 32px - var(--hx-dock-w) - 16px - 26px),
+      calc((100cqh - 58px - 8px - 26px) * 1.4)
+    ) !important;
+  }
+}
+@container (orientation:landscape) and (max-height:360px) {
+  [data-game-view="hexbound-library"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  [data-game-view="hexbound-library"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 32px - 280px - 16px - 26px),
+      calc((100cqh - 58px - 8px - 26px) * 1.4)
+    ) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-spin[data-state="busy"] .hx-spin__art {
+    animation: none;
+  }
+  .hx-console button {
+    transition: none;
+  }
+}
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="hexbound-library"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="hexbound-library"]
+  [aria-label="Auto Spin Configuration"]
+  > div
+  > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="hexbound-library"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="hexbound-library"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="hexbound-library"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="hexbound-library"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="hexbound-library"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="hexbound-library"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="hexbound-library"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="hexbound-library"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

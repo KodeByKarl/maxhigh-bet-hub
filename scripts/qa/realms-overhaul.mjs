@@ -768,12 +768,18 @@ ${dialogs}
         concept: s.concept,
         files: [consoleFile, cssFile, `${dir}/GameView.tsx`],
         board: { cols: Number(board[1]), rows: Number(board[2]) },
-        assets: "Existing p1 symbol reused; no assets generated or modified",
+        assets: fs.existsSync(`public/images/controls/realms-full-spin/${game}-v1.webp`)
+          ? "Complete generated spin-container raster; original reel artwork and sounds preserved"
+          : "Existing p1 symbol reused; no assets generated or modified",
         layout: { rows: s.rows, columns: s.cols, areas: s.areas },
       },
       null,
       2,
     ),
   );
+  if (fs.existsSync(`public/images/controls/realms-full-spin/${game}-v1.webp`)) {
+    const imageInstall=spawnSync(process.execPath,['scripts/qa/realms-full-spin-images.mjs',game],{stdio:'inherit',windowsHide:true});
+    if(imageInstall.status!==0)throw Error(`Could not restore complete spin image for ${game}`);
+  }
   console.log(`Applied ${game}: ${s.concept}`);
 }

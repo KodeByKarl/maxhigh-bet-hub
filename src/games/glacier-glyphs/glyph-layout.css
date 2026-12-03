@@ -1,0 +1,749 @@
+/* Glacier Glyphs cabinet: crystal-framed 6x5 board with a compact rune dock.
+   Dock grid (portrait and landscape share it):
+     [ balance            last win ]
+     [ -      bet      +  ]  /‾‾‾‾\
+     [ turbo auto bonus i ]  \SPIN /   (hex crystal on the thumb side)
+   Deep blue / glacier cyan / silver with a violet edge light. */
+[data-game-view="glacier-glyphs"] {
+  --gg-cyan: #67e8f9;
+  --gg-cyan-hi: #e0faff;
+  --gg-silver: #cbd5e1;
+  --gg-violet: #a78bfa;
+  --gg-deep: #061a33;
+  --gg-dock-w: 360px;
+  --gg-spin: 104px;
+  container-type: size;
+  color: #e6f4ff;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+.gg-identity {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+}
+.gg-identity__brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #a5f3fccc;
+  text-shadow: 0 1px 4px #000;
+}
+.gg-identity h1 {
+  margin: 0;
+  font-size: clamp(18px, 6cqw, 30px);
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gg-silver);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.gg-identity h1 span {
+  color: var(--gg-cyan);
+  text-shadow:
+    0 0 12px #67e8f966,
+    0 2px 10px #000;
+}
+
+/* Sound + Close: same size, same row, never overlapping. */
+[data-game-view="glacier-glyphs"] [data-realms-game] > button {
+  top: max(16px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #061a33d9;
+}
+[data-game-modal="glacier-glyphs"] > div:has(> button[aria-label="Close game"]) {
+  top: max(16px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="glacier-glyphs"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #061a33d9;
+}
+body:has(.bb-close) [data-game-modal="glacier-glyphs"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="glacier-glyphs"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + dock are one centred group. */
+[data-game-view="glacier-glyphs"] .realms-playfield {
+  padding: 70px 8px max(14px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="glacier-glyphs"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="glacier-glyphs"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+/* One crystal frame: silver rim, violet inner edge light, deep-blue glass. */
+[data-game-view="glacier-glyphs"] .realms-well {
+  padding: 6px !important;
+  margin-inline: auto;
+  border: 1px solid #a5f3fc88;
+  border-radius: 18px !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background: linear-gradient(165deg, #0b2a4aef, #050f20f5 55%, #0a2447ef) !important;
+  box-shadow:
+    inset 0 1px 0 #e0faff44,
+    inset 0 0 22px #a78bfa22,
+    0 14px 40px #000a,
+    0 0 30px #67e8f918 !important;
+}
+[data-game-view="glacier-glyphs"] .realms-well::before,
+[data-game-view="glacier-glyphs"] .realms-well::after {
+  display: none !important;
+}
+/* 6x5 board: width bounded by screen width, or by the height the dock leaves (aspect ~1.2). */
+[data-game-view="glacier-glyphs"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 28px),
+    640px,
+    calc((100cqh - 70px - 14px - 150px - 14px - 14px) * 1.2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+
+/* Dock */
+.gg-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gg-spin);
+  grid-template-rows: 38px 48px 48px;
+  grid-template-areas:
+    "ledger ledger"
+    "bet spin"
+    "runes spin";
+  column-gap: 12px;
+  row-gap: 8px;
+  width: 100%;
+  max-width: var(--gg-dock-w);
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.gg-console::before,
+.gg-console::after {
+  display: none !important;
+}
+.gg-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s,
+    transform 0.1s;
+}
+.gg-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.gg-console button:not(:disabled):active {
+  filter: brightness(0.88);
+  transform: scale(0.97);
+}
+.gg-console button:focus-visible {
+  outline: 2px solid var(--gg-cyan-hi);
+  outline-offset: 3px;
+}
+.gg-console strong,
+.gg-console em {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+/* Ledger: one frosted strip with a hairline divider. */
+.gg-ledger {
+  grid-area: ledger;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid #7dd3fc44;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0b2a4aee, #061a33ee);
+  box-shadow:
+    inset 0 1px 0 #e0faff22,
+    0 3px 12px #0008;
+}
+.gg-meter {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.gg-meter[data-meter="win"] {
+  text-align: right;
+}
+.gg-meter > span,
+.gg-bet__value > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #93c5fd;
+}
+.gg-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(15px, 4.6cqw, 19px);
+  line-height: 1.1;
+}
+.gg-meter[data-winning="true"] strong {
+  color: var(--gg-cyan);
+  text-shadow: 0 0 10px #67e8f988;
+}
+
+.gg-bet {
+  grid-area: bet;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  gap: 6px;
+}
+.gg-step,
+.gg-bet__value,
+.gg-rune {
+  border: 1px solid #7dd3fc55;
+  background: linear-gradient(180deg, #0b2a4af2, #061a33f2);
+  color: #e6f4ff;
+  box-shadow:
+    inset 0 1px 0 #e0faff22,
+    0 4px 12px #0009;
+}
+.gg-step {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--gg-cyan);
+}
+.gg-bet__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  border-color: #a5f3fcaa;
+}
+.gg-bet__value strong {
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
+}
+
+/* Rune tiles: Turbo, Auto, Bonus, Info. */
+.gg-runes {
+  grid-area: runes;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1fr;
+  gap: 5px;
+}
+.gg-rune {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 0 2px;
+  border-radius: 10px;
+}
+.gg-rune > svg {
+  color: var(--gg-violet);
+}
+.gg-rune > span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gg-rune > em {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+.gg-bonus {
+  border-color: #a5f3fcaa;
+}
+.gg-bonus > svg {
+  color: var(--gg-cyan);
+}
+.gg-turbo[aria-pressed="true"],
+.gg-auto[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--gg-cyan-hi), var(--gg-cyan));
+  color: var(--gg-deep);
+  border-color: var(--gg-cyan-hi);
+}
+.gg-turbo[aria-pressed="true"] > svg,
+.gg-auto[aria-pressed="true"] > svg {
+  color: var(--gg-deep);
+}
+
+/* SPIN: a hexagonal ice crystal. Ring is the outer clip, face is the inner clip. */
+.gg-spin {
+  grid-area: spin;
+  align-self: center;
+  width: var(--gg-spin);
+  height: var(--gg-spin);
+  padding: 3px;
+  border: 0;
+  background: linear-gradient(160deg, #e0faff, #67e8f9 40%, #a78bfa);
+  clip-path: polygon(25% 3%, 75% 3%, 99% 50%, 75% 97%, 25% 97%, 1% 50%);
+  color: var(--gg-deep);
+  filter: drop-shadow(0 6px 14px #000c) drop-shadow(0 0 14px #67e8f955);
+}
+.gg-spin__face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 22%, #f0fdff 0%, #67e8f9 50%, #0e7490 100%);
+  clip-path: polygon(25% 3%, 75% 3%, 99% 50%, 75% 97%, 25% 97%, 1% 50%);
+  box-shadow: inset 0 4px 8px #fffc;
+}
+.gg-spin__face > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.gg-spin[data-state="busy"] {
+  background: linear-gradient(160deg, #cbd5e1, #64748b);
+  color: #f1f5f9;
+}
+.gg-spin[data-state="busy"] .gg-spin__face {
+  background: radial-gradient(circle at 50% 22%, #94a3b8 0%, #475569 55%, #1e293b 100%);
+}
+.gg-spin[data-state="busy"] svg {
+  animation: gg-turn 2.6s linear infinite;
+}
+.gg-spin[data-state="auto"] {
+  background: linear-gradient(160deg, #ddd6fe, #7c3aed);
+  color: #ede9fe;
+  animation: gg-pulse 1.6s ease-in-out infinite;
+}
+.gg-spin[data-state="auto"] .gg-spin__face {
+  background: radial-gradient(circle at 50% 22%, #6d28d9 0%, #2e1065 85%);
+}
+.gg-spin[data-state="free"] .gg-spin__face {
+  background: radial-gradient(circle at 50% 22%, #ede9fe 0%, #a78bfa 50%, #5b21b6 100%);
+}
+.gg-spin:disabled[data-state="idle"],
+.gg-spin[data-state="disabled"] {
+  filter: saturate(0.35) brightness(0.8) drop-shadow(0 6px 14px #000c);
+}
+@keyframes gg-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes gg-pulse {
+  50% {
+    filter: drop-shadow(0 6px 14px #000c) drop-shadow(0 0 26px #a78bfacc);
+  }
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].gg-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.gg-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #67e8f966;
+  border-radius: 999px;
+  background: #061a33d9;
+  color: #dbeafe;
+  font:
+    700 11px/1.3 "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gg-toast__pill[data-kind="win"] {
+  border-color: #a5f3fcdd;
+  color: #e0faff;
+}
+[data-sonner-toaster]:has(.gg-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.gg-toast) {
+    --offset-top: 80px !important;
+    --mobile-offset-top: 80px !important;
+  }
+}
+
+@container (max-width: 350px) {
+  .gg-console {
+    column-gap: 8px;
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+  [data-game-view="glacier-glyphs"] {
+    --gg-spin: 96px;
+  }
+  .gg-bet {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+  .gg-runes {
+    grid-template-columns: 1fr 1fr 1.3fr 1fr;
+    gap: 4px;
+  }
+  .gg-rune > span {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Large screens: let the board breathe. */
+@container (min-width: 700px) and (min-height: 700px) {
+  [data-game-view="glacier-glyphs"] {
+    --gg-dock-w: 440px;
+    --gg-spin: 120px;
+  }
+  .gg-console {
+    grid-template-rows: 42px 56px 56px;
+  }
+  [data-game-view="glacier-glyphs"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 28px),
+      640px,
+      calc((100cqh - 70px - 14px - 170px - 14px - 14px) * 1.2)
+    ) !important;
+  }
+  .gg-meter strong {
+    font-size: 22px;
+  }
+}
+
+/* Landscape: board left, dock right (thumb side). */
+@container (orientation: landscape) and (max-height: 600px) {
+  [data-game-view="glacier-glyphs"] {
+    --gg-dock-w: 320px;
+    --gg-spin: 100px;
+  }
+  .gg-identity {
+    top: 10px;
+  }
+  .gg-identity h1 {
+    font-size: 20px;
+  }
+  [data-game-view="glacier-glyphs"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="glacier-glyphs"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) var(--gg-dock-w);
+    grid-template-rows: auto;
+    max-width: 1100px;
+    align-items: center;
+    gap: 16px;
+  }
+  .gg-console {
+    max-width: none;
+    grid-template-rows: 34px 46px 46px;
+    grid-template-columns: minmax(0, 1fr) var(--gg-spin);
+  }
+  .gg-meter strong {
+    font-size: 16px;
+  }
+  [data-game-view="glacier-glyphs"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - var(--gg-dock-w) - 16px - 14px),
+      calc((100cqh - 58px - 8px - 14px) * 1.2)
+    ) !important;
+  }
+}
+@container (orientation: landscape) and (max-height: 360px) {
+  [data-game-view="glacier-glyphs"] {
+    --gg-dock-w: 290px;
+    --gg-spin: 92px;
+  }
+  .gg-console {
+    grid-template-rows: 30px 44px 44px;
+    row-gap: 6px;
+  }
+  .gg-bet__value > span {
+    display: none;
+  }
+  .gg-meter > span {
+    font-size: 8px;
+  }
+  .gg-meter strong {
+    font-size: 14px;
+  }
+  [data-game-view="glacier-glyphs"] .realms-playfield {
+    padding-top: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-spin[data-state="auto"],
+  .gg-spin[data-state="busy"] svg {
+    animation: none;
+  }
+  .gg-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="glacier-glyphs"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="glacier-glyphs"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="glacier-glyphs"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="glacier-glyphs"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="glacier-glyphs"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="glacier-glyphs"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="glacier-glyphs"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="glacier-glyphs"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="glacier-glyphs"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="glacier-glyphs"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}
+
+/* Round ice medallions with room around each symbol. Keep winning-cell lighting visible. */
+[data-game-view="glacier-glyphs"] .realms-well {
+  padding: 12px !important;
+  border-radius: 22px !important;
+  border-color: #a5f3fc55;
+  background: linear-gradient(160deg, #102e43ee, #041322f5 65%, #0a2338ef) !important;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-grid {
+  gap: clamp(5px, 1.6cqw, 10px) !important;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-cell {
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50% !important;
+  clip-path: none;
+  border: 1px solid #a5f3fc38;
+  background-color: #0c283c !important;
+  background-image: radial-gradient(
+    circle at 35% 20%,
+    #a5f3fc22,
+    #67e8f908 45%,
+    #03132288
+  ) !important;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-cell:not([data-winning="true"]) {
+  box-shadow:
+    inset 0 1px 2px #e0faff26,
+    inset 0 -3px 8px #0004 !important;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-cell[data-winning="true"] {
+  border-color: #e0faff;
+  background-color: #16435b !important;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-art {
+  inset: 6%;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-cell img {
+  scale: 1;
+}
+
+/* Roomier dock: full-width wager row, equal utility targets and a circular artwork button. */
+[data-game-view="glacier-glyphs"] .realms-playfield {
+  padding-inline: 16px;
+}
+[data-game-view="glacier-glyphs"] .realms-playfield > div {
+  gap: 20px;
+}
+[data-game-view="glacier-glyphs"] .realms-reel-grid {
+  width: min(calc(100cqw - 48px), 640px, calc((100cqh - 70px - 260px - 48px) * 1.2)) !important;
+}
+.gg-console {
+  max-width: 420px;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-rows: 56px 48px 112px;
+  grid-template-areas: "ledger ledger" "bet bet" "runes spin";
+  gap: 12px 20px;
+}
+.gg-ledger {
+  padding: 10px 16px;
+  border-radius: 14px;
+}
+.gg-meter[data-meter="win"] {
+  border-left: 1px solid #7dd3fc33;
+  padding-left: 12px;
+}
+.gg-bet {
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+}
+.gg-runes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gg-rune {
+  gap: 3px;
+  padding: 5px;
+  border-radius: 12px;
+}
+.gg-rune > span {
+  font-size: 9px;
+}
+.gg-bonus {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: center;
+  column-gap: 4px;
+}
+.gg-bonus > em {
+  grid-column: 1 / -1;
+}
+.gg-spin {
+  position: relative;
+  justify-self: center;
+  width: 112px;
+  height: 112px;
+  padding: 0;
+  border-radius: 50%;
+  clip-path: none;
+  background: transparent !important;
+  color: white;
+}
+.gg-spin__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gg-spin .gg-spin__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: flex-end;
+  padding-bottom: 22px;
+  border-radius: 50%;
+  clip-path: none;
+  background: transparent !important;
+  box-shadow: none;
+  text-shadow:
+    0 1px 4px #001326,
+    0 0 6px #001326;
+}
+.gg-spin__face > span {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.gg-spin[data-state="auto"] .gg-spin__art,
+.gg-spin[data-state="free"] .gg-spin__art {
+  filter: hue-rotate(30deg);
+}
+.gg-spin[data-state="busy"] .gg-spin__art {
+  animation: gg-turn 2.6s linear infinite;
+}
+@container (max-width: 350px) {
+  .gg-console {
+    column-gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+  .gg-spin {
+    width: 104px;
+    height: 104px;
+  }
+}
+@container (orientation: landscape) and (max-height: 600px) {
+  [data-game-view="glacier-glyphs"] .realms-playfield > div {
+    gap: 16px;
+  }
+  .gg-console {
+    grid-template-rows: 44px 44px 104px;
+    gap: 8px 12px;
+    grid-template-columns: minmax(0, 1fr) 104px;
+  }
+  .gg-spin {
+    width: 104px;
+    height: 104px;
+  }
+  .gg-ledger {
+    padding-block: 4px;
+  }
+  [data-game-view="glacier-glyphs"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 32px - var(--gg-dock-w) - 16px - 14px),
+      calc((100cqh - 58px - 8px - 14px) * 1.2)
+    ) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gg-spin[data-state="busy"] .gg-spin__art {
+    animation: none;
+  }
+}

@@ -1,0 +1,557 @@
+/* Hummingbird Haven: emerald glass, warm gold and evenly spaced garden controls. */
+[data-game-view="hummingbird-haven"] {
+  --hb-gold: #e9c46a;
+  --hb-gold-hi: #e8fbe9;
+  --hb-parch: #e3f3e8;
+  --hb-violet: #67e8c3;
+  --hb-ink: #051b17;
+  --hb-dock-w: 310px;
+  container-type: size;
+  color: var(--hb-parch);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.hb-identity {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: 20px;
+  right: 120px;
+  z-index: 25;
+  display: grid;
+  gap: 6px;
+  pointer-events: none;
+}
+.hb-identity__brand {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #c7d5ad;
+  text-shadow: 0 2px 8px #000;
+}
+.hb-identity h1 {
+  margin: 0;
+  font:
+    600 clamp(20px, 6cqw, 32px)/1.05 Georgia,
+    serif;
+  color: var(--hb-gold-hi);
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 12px #000;
+}
+.hb-identity h1 span {
+  display: block;
+  color: var(--hb-gold);
+}
+[data-game-view="hummingbird-haven"] [data-realms-game] > button {
+  top: max(20px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #051b17d9;
+  border: 1px solid #9bcba255;
+}
+[data-game-modal="hummingbird-haven"] > div:has(> button[aria-label="Close game"]) {
+  top: max(20px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="hummingbird-haven"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #051b17d9;
+  border: 1px solid #9bcba255;
+}
+body:has(.bb-close)
+  [data-game-modal="hummingbird-haven"]
+  > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="hummingbird-haven"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+[data-game-view="hummingbird-haven"] .realms-playfield {
+  padding: 100px 16px max(20px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="hummingbird-haven"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="hummingbird-haven"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+[data-game-view="hummingbird-haven"] .realms-well {
+  padding: 12px !important;
+  margin-inline: auto;
+  border: 1px solid #9bcba266;
+  border-radius: 22px !important;
+  clip-path: none !important;
+  mask: none !important;
+  background: linear-gradient(150deg, #143c30f2, #041a17f5 65%, #0d302af2) !important;
+  box-shadow:
+    inset 0 1px 0 #e8fbe922,
+    0 16px 40px #0008 !important;
+}
+[data-game-view="hummingbird-haven"] .realms-well::before,
+[data-game-view="hummingbird-haven"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 58px),
+    600px,
+    calc((100cqh - 100px - 20px - 264px - 22px - 26px) * 1)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: clamp(4px, 1.4cqw, 10px) !important;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-cell {
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50% !important;
+  clip-path: none;
+  border: 1px solid #9bcba238;
+  background-color: #143e32 !important;
+  background-image: radial-gradient(
+    circle at 35% 18%,
+    #c7f9c822,
+    #5ecb9408 50%,
+    #031b1988
+  ) !important;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-cell:not([data-winning="true"]) {
+  box-shadow:
+    inset 0 1px 2px #e8fbe926,
+    inset 0 -3px 8px #0005 !important;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-cell[data-winning="true"] {
+  border-color: #e8fbe9;
+  background-color: #2b6a4d !important;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-art {
+  inset: 5%;
+}
+[data-game-view="hummingbird-haven"] .realms-reel-cell img {
+  scale: 1;
+}
+.hb-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 108px;
+  grid-template-rows: 58px 48px 52px 52px;
+  grid-template-areas: "ledger ledger ledger" "bet bet bet" "turbo auto spin" "bonus info spin";
+  gap: 10px;
+  padding: 12px;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  isolation: isolate;
+  border: 1px solid #9bcba233;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #12362de8, #061e1bed);
+  box-shadow:
+    inset 0 1px 0 #e8fbe914,
+    0 16px 36px #0006;
+}
+.hb-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    filter 0.15s,
+    transform 0.15s;
+}
+.hb-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.hb-console button:not(:disabled):active {
+  transform: scale(0.97);
+}
+.hb-console button:focus-visible {
+  outline: 2px solid var(--hb-gold-hi);
+  outline-offset: 3px;
+}
+.hb-console strong,
+.hb-console em {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-style: normal;
+}
+.hb-ledger {
+  grid-area: ledger;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 4px 2px 12px;
+  border-bottom: 1px solid #9bcba233;
+}
+.hb-ledger__sigil {
+  display: none;
+}
+.hb-meter {
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+.hb-meter[data-meter="win"] {
+  text-align: right;
+  border-left: 1px solid #9bcba226;
+  padding-left: 10px;
+}
+.hb-meter > span,
+.hb-bet__value > span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #aecdbb;
+}
+.hb-meter strong {
+  font-size: clamp(15px, 4.5cqw, 21px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #effff5;
+}
+.hb-meter[data-winning="true"] strong {
+  color: var(--hb-gold);
+}
+.hb-bet {
+  grid-area: bet;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  gap: 10px;
+}
+.hb-step,
+.hb-bet__value,
+.hb-chip {
+  border: 1px solid #9bcba244;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #184b3c, #0b2c26);
+  color: var(--hb-parch);
+  box-shadow: inset 0 1px 0 #e8fbe914;
+}
+.hb-step {
+  display: grid;
+  place-items: center;
+  color: var(--hb-gold);
+}
+.hb-bet__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-color: #9bcba288;
+}
+.hb-bet__value strong {
+  font-size: 17px;
+  line-height: 1;
+}
+.hb-side {
+  display: contents;
+}
+.hb-turbo {
+  grid-area: turbo;
+}
+.hb-auto {
+  grid-area: auto;
+}
+.hb-bonus {
+  grid-area: bonus;
+}
+.hb-info {
+  grid-area: info;
+}
+.hb-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+}
+.hb-chip > svg {
+  width: 15px;
+  height: 15px;
+  color: var(--hb-violet);
+}
+.hb-chip > span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hb-chip > em {
+  font-size: 10px;
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--hb-gold-hi);
+}
+.hb-turbo[aria-pressed="true"],
+.hb-auto[aria-pressed="true"] {
+  border-color: var(--hb-gold);
+  background: #286248;
+}
+.hb-bonus {
+  border-color: #70dcb766;
+  background: linear-gradient(145deg, #1c4936, #0b2c26);
+}
+.hb-spin {
+  grid-area: spin;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 108px;
+  height: 108px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #e8fbe9;
+  background: transparent;
+  filter: drop-shadow(0 6px 12px #0009);
+}
+.hb-spin__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hb-spin > span {
+  position: absolute;
+  bottom: 20%;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow:
+    0 1px 4px #051b17,
+    0 0 6px #051b17;
+}
+.hb-spin > svg {
+  position: absolute;
+  top: 36%;
+  left: 39%;
+  filter: drop-shadow(0 1px 4px #000);
+}
+.hb-spin[data-state="busy"] .hb-spin__art {
+  animation: hb-turn 3s linear infinite;
+}
+.hb-spin[data-state="free"] .hb-spin__art {
+  filter: hue-rotate(20deg);
+}
+@keyframes hb-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+[data-sonner-toast].hb-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.hb-toast__pill {
+  padding: 4px 12px;
+  border: 1px solid #9bcba266;
+  border-radius: 999px;
+  background: #051b17e6;
+  color: #e8fbe9;
+  font:
+    600 11px/1.3 "Segoe UI",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+[data-sonner-toaster]:has(.hb-toast) {
+  --offset-top: 90px !important;
+  --mobile-offset-top: 90px !important;
+}
+@container (max-width:350px) {
+  .hb-console {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hb-spin {
+    width: 96px;
+    height: 96px;
+  }
+}
+@container (orientation:landscape) and (max-height:600px) {
+  .hb-identity {
+    top: 12px;
+  }
+  .hb-identity h1 {
+    font-size: 20px;
+  }
+  .hb-identity h1 span {
+    display: inline;
+  }
+  [data-game-view="hummingbird-haven"] .realms-playfield {
+    padding: 58px 16px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="hummingbird-haven"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) var(--hb-dock-w);
+    grid-template-rows: auto;
+    gap: 16px;
+    max-width: 1100px;
+  }
+  .hb-console {
+    grid-template-rows: 42px 44px 44px 44px;
+    gap: 6px 8px;
+    padding: 10px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 92px;
+  }
+  .hb-spin {
+    width: 92px;
+    height: 92px;
+  }
+  .hb-ledger {
+    padding-bottom: 6px;
+  }
+  .hb-meter {
+    gap: 2px;
+  }
+  .hb-meter strong {
+    font-size: 16px;
+  }
+  .hb-meter > span {
+    font-size: 8px;
+  }
+  .hb-bet {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 8px;
+  }
+  .hb-chip {
+    gap: 1px;
+    padding: 2px;
+  }
+  [data-game-view="hummingbird-haven"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 32px - var(--hb-dock-w) - 16px - 26px),
+      calc((100cqh - 58px - 8px - 26px) * 1)
+    ) !important;
+  }
+}
+@container (orientation:landscape) and (max-height:360px) {
+  [data-game-view="hummingbird-haven"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  [data-game-view="hummingbird-haven"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 32px - 280px - 16px - 26px),
+      calc((100cqh - 58px - 8px - 26px) * 1)
+    ) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-spin[data-state="busy"] .hb-spin__art {
+    animation: none;
+  }
+  .hb-console button {
+    transition: none;
+  }
+}
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="hummingbird-haven"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="hummingbird-haven"]
+  [aria-label="Auto Spin Configuration"]
+  > div
+  > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="hummingbird-haven"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="hummingbird-haven"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="hummingbird-haven"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="hummingbird-haven"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="hummingbird-haven"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="hummingbird-haven"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="hummingbird-haven"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="hummingbird-haven"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}
+
+/* On short portrait screens reserve room for the square board without squeezing controls. */
+@container (orientation: portrait) and (max-height: 680px) {
+  [data-game-view="hummingbird-haven"] .realms-playfield {
+    padding: 84px 16px max(12px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="hummingbird-haven"] .realms-playfield > div {
+    gap: 14px;
+  }
+  [data-game-view="hummingbird-haven"] .realms-reel-grid {
+    width: min(calc(100cqw - 58px), calc(100cqh - 84px - 12px - 220px - 14px - 26px)) !important;
+  }
+  .hb-console {
+    grid-template-rows: 44px 44px 44px 44px;
+    gap: 8px;
+    padding: 10px;
+  }
+  .hb-ledger {
+    padding-bottom: 6px;
+  }
+  .hb-meter {
+    gap: 2px;
+  }
+  .hb-meter strong {
+    font-size: 16px;
+  }
+  .hb-chip {
+    gap: 1px;
+    padding: 2px;
+  }
+  .hb-spin {
+    width: 96px;
+    height: 96px;
+  }
+}

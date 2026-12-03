@@ -1,0 +1,511 @@
+/* Babylon Gardens cabinet: a stepped "ziggurat" of controls.
+   Tier 1: Balance · arched SPIN · Last win. Tier 2: Buy Bonus + Auto (inset). Tier 3: bet bar + settings (full width).
+   Pills and an arch only: no squares, no round medallion, no panel behind the buttons. One border on the board. */
+[data-game-view="babylon-gardens"] {
+  --bab-gold: #e6c36e;
+  --bab-leaf: #a9d65a;
+  --bab-deep: #101808;
+  container-type: size;
+  color: #f3f0d8;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.bab-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.bab-identity__brand {
+  font:
+    700 9px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.24em;
+  color: var(--bab-leaf);
+  text-shadow: 0 1px 4px #000;
+}
+.bab-identity h1 {
+  margin: 0;
+  font:
+    700 clamp(16px, 4.7cqw, 26px) / 1.1 Georgia,
+    serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bab-gold);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="babylon-gardens"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #0f1707d9;
+}
+[data-game-modal="babylon-gardens"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="babylon-gardens"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #0f1707d9;
+}
+body:has(.bb-close) [data-game-modal="babylon-gardens"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="babylon-gardens"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + controls are one group, centred. The board is the biggest thing on screen. */
+[data-game-view="babylon-gardens"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="babylon-gardens"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="babylon-gardens"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Inner frame, rings and per-tile borders are removed; tiles are flat. */
+[data-game-view="babylon-gardens"] .realms-well {
+  padding: 4px !important;
+  border: 1px solid #e6c36eaa;
+  border-radius: 14px !important;
+  clip-path: none !important;
+  background: linear-gradient(170deg, #1d2b0cf2, #0b1104f7 60%, #172409f2) !important;
+  box-shadow: 0 14px 40px #000a !important;
+}
+[data-game-view="babylon-gardens"] .realms-well::before,
+[data-game-view="babylon-gardens"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="babylon-gardens"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 20px),
+    580px,
+    calc(100cqh - 74px - 12px - 224px - 12px - 12px)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+[data-game-view="babylon-gardens"][data-board="arch"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: #15200a !important;
+}
+[data-game-view="babylon-gardens"][data-board="arch"] [data-gs-board] img {
+  scale: 1.02;
+}
+
+/* The ziggurat: 12 columns, three tiers. */
+.bab-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 92px 56px 58px;
+  column-gap: 6px;
+  row-gap: 9px;
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  align-items: stretch;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.bab-console::before,
+.bab-console::after {
+  display: none !important;
+}
+.bab-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    border-color 0.15s;
+}
+.bab-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.bab-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.bab-console button:focus-visible {
+  outline: 2px solid #fff4c8;
+  outline-offset: 3px;
+}
+.bab-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Tier 1 */
+.bab-meter {
+  grid-row: 1;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+  text-align: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.bab-meter[data-meter="balance"] {
+  grid-column: 1 / 5;
+}
+.bab-meter[data-meter="win"] {
+  grid-column: 9 / 13;
+}
+.bab-meter > span,
+.bab-bet > span {
+  font:
+    700 9px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cfd9a3;
+}
+.bab-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font:
+    700 clamp(14px, 4.6cqw, 19px) / 1.2 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+.bab-meter[data-winning="true"] strong {
+  color: var(--bab-gold);
+}
+.bab-spin {
+  grid-row: 1;
+  grid-column: 5 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #fff0b8;
+  border-radius: 999px 999px 12px 12px;
+  background: linear-gradient(180deg, #f6dd8c 0%, #d0a23c 52%, #8a6416 100%);
+  color: #1d1404;
+  box-shadow:
+    inset 0 1px 2px #fffbe0cc,
+    inset 0 -5px 10px #5b3e0a88,
+    0 6px 18px #000a,
+    0 0 26px #e6c36e40;
+}
+.bab-spin > span {
+  font:
+    800 13px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.bab-spin[data-active="true"] {
+  animation: bab-pulse 1.6s ease-in-out infinite;
+}
+@keyframes bab-pulse {
+  50% {
+    box-shadow:
+      inset 0 1px 2px #fffbe0cc,
+      inset 0 -5px 10px #5b3e0a88,
+      0 6px 18px #000a,
+      0 0 40px #f6dd8ccc;
+  }
+}
+/* Tier 2 (inset one column each side) */
+.bab-bonus,
+.bab-auto {
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #e6c36e55;
+  border-radius: 999px;
+  background: #15200af0;
+  color: #e9edc6;
+  box-shadow: 0 4px 14px #0009;
+}
+.bab-bonus {
+  grid-column: 2 / 7;
+  color: var(--bab-leaf);
+  border-color: #a9d65a77;
+}
+.bab-auto {
+  grid-column: 7 / 12;
+  font:
+    700 14px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.bab-bonus > span {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  font:
+    700 10px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bab-bonus strong {
+  font:
+    700 17px/1 Georgia,
+    serif;
+  color: #f6f1cf;
+}
+.bab-auto[aria-pressed="true"] {
+  background: var(--bab-gold);
+  color: #1d1404;
+}
+/* Tier 3 (full width) */
+.bab-bet {
+  grid-row: 3;
+  grid-column: 1 / 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #e6c36e66;
+  border-radius: 999px;
+  background: #15200af0;
+  box-shadow: 0 4px 14px #0009;
+}
+.bab-bet strong {
+  font:
+    700 22px/1 Georgia,
+    serif;
+  color: #fff6d4;
+}
+.bab-bet > svg {
+  color: #cfd9a3;
+}
+.bab-settings-toggle {
+  grid-row: 3;
+  grid-column: 11 / 13;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e6c36e66;
+  border-radius: 999px;
+  background: #15200af0;
+  color: #e6c36e;
+  box-shadow: 0 4px 14px #0009;
+}
+.bab-settings-toggle[aria-expanded="true"] {
+  background: var(--bab-gold);
+  color: #1d1404;
+}
+.bab-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bab-leaf);
+  box-shadow: 0 0 6px var(--bab-leaf);
+}
+.bab-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  bottom: 66px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #e6c36e66;
+  border-radius: 18px;
+  background: #101808;
+  box-shadow: 0 12px 35px #000c;
+}
+.bab-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: #f3f0d8;
+  font:
+    600 15px/1 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.bab-settings button[aria-pressed="true"] {
+  background: #3b4f14;
+}
+.bab-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.bab-console[data-slot-deck="babylon-gardens"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].bab-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.bab-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #e6c36e55;
+  border-radius: 999px;
+  background: #0f1707d9;
+  color: #d6dcae;
+  font:
+    700 11px/1.3 "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bab-toast__pill[data-kind="win"] {
+  border-color: #e6c36ecc;
+  color: #f6dd8c;
+}
+[data-sonner-toaster]:has(.bab-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.bab-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+
+/* Landscape phones: square board left, ziggurat right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .bab-identity {
+    top: 10px;
+  }
+  .bab-identity h1 {
+    font-size: 19px;
+  }
+  [data-game-view="babylon-gardens"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="babylon-gardens"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .bab-console {
+    max-width: none;
+    grid-template-rows: 84px 54px 54px;
+    row-gap: 8px;
+  }
+  .bab-meter strong {
+    font-size: 14px;
+  }
+  [data-game-view="babylon-gardens"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 310px - 14px - 12px),
+      calc(100cqh - 58px - 8px - 12px)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="babylon-gardens"] .bab-console {
+    grid-template-rows: 70px 46px 46px;
+    row-gap: 6px;
+  }
+  [data-game-view="babylon-gardens"] .bab-spin > svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bab-spin[data-active="true"] {
+    animation: none;
+  }
+  .bab-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="babylon-gardens"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="babylon-gardens"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="babylon-gardens"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="babylon-gardens"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="babylon-gardens"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="babylon-gardens"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="babylon-gardens"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="babylon-gardens"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="babylon-gardens"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="babylon-gardens"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

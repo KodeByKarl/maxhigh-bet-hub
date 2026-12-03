@@ -1,0 +1,511 @@
+/* Firefly Hollow cabinet: a tall board and a short dock.
+   The board is 5x6 (taller than wide) so it takes nearly the full width AND a lot of height.
+   Dock: readout and four small chips on the left, one tall glowing capsule SPIN on the right (thumb side), spanning both.
+   Glowing orb tiles. One border on the board. No panel behind the controls. */
+[data-game-view="firefly-hollow"] {
+  --fh-lime: #bef264;
+  --fh-lime-hi: #ecfccb;
+  --fh-moss: #4d7c0f;
+  --fh-ink: #0d1a04;
+  container-type: size;
+  color: #f3fbe0;
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+.fh-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.fh-identity__brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #bef264cc;
+  text-shadow: 0 1px 4px #000;
+}
+.fh-identity h1 {
+  margin: 0;
+  font-size: clamp(19px, 6cqw, 30px);
+  line-height: 1.05;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f3fbe0;
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.fh-identity h1 span {
+  color: var(--fh-lime);
+  text-shadow:
+    0 0 14px #bef26488,
+    0 2px 10px #000;
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="firefly-hollow"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a1503d9;
+}
+[data-game-modal="firefly-hollow"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="firefly-hollow"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a1503d9;
+}
+body:has(.bb-close) [data-game-modal="firefly-hollow"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="firefly-hollow"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + dock are one group, centred. The board is the biggest thing on screen by far. */
+[data-game-view="firefly-hollow"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="firefly-hollow"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="firefly-hollow"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Tiles are flat orbs with a soft inner glow. */
+[data-game-view="firefly-hollow"] .realms-well {
+  padding: 4px !important;
+  border: 1px solid #bef26480;
+  border-radius: 22px !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background: linear-gradient(170deg, #12260aef, #060e02f7 60%, #0e1d07ef) !important;
+  box-shadow:
+    0 14px 40px #000a,
+    0 0 36px #bef26416 !important;
+}
+[data-game-view="firefly-hollow"] .realms-well::before,
+[data-game-view="firefly-hollow"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="firefly-hollow"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 20px),
+    560px,
+    calc((100cqh - 74px - 12px - 118px - 12px - 12px) * 0.8333)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+[data-game-view="firefly-hollow"][data-board="circle"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: #0b1704 !important;
+  background-image: radial-gradient(circle at 50% 50%, #335d12cc 0%, #1a3309aa 55%, transparent 72%) !important;
+}
+[data-game-view="firefly-hollow"][data-board="circle"] [data-gs-board] img {
+  scale: 0.98;
+}
+
+/* Dock: [readout / chips] [capsule]. */
+.fh-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  grid-template-rows: 46px 66px;
+  column-gap: 10px;
+  row-gap: 8px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.fh-console::before,
+.fh-console::after {
+  display: none !important;
+}
+.fh-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s;
+}
+.fh-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.fh-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.fh-console button:focus-visible {
+  outline: 2px solid #f3fbe0;
+  outline-offset: 3px;
+}
+.fh-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fh-ledger {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.fh-meter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.fh-meter[data-meter="win"] {
+  text-align: right;
+  padding-right: 2px;
+}
+.fh-meter > span,
+.fh-chip > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cfe9a0;
+}
+.fh-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(15px, 4.8cqw, 20px);
+  letter-spacing: -0.01em;
+}
+.fh-meter[data-winning="true"] strong {
+  color: var(--fh-lime);
+}
+.fh-chips {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 1.25fr 1.25fr 1fr 48px;
+  gap: 6px;
+}
+.fh-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #bef26455;
+  border-radius: 16px;
+  background: #0b1704f2;
+  color: #f3fbe0;
+  box-shadow: 0 4px 14px #0009;
+}
+.fh-chip strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 1;
+  color: #fff;
+  padding-inline: 2px;
+}
+.fh-bonus {
+  border-color: #bef264aa;
+}
+.fh-bonus > span {
+  color: var(--fh-lime);
+}
+.fh-auto > span {
+  font-size: 10px;
+}
+.fh-auto[aria-pressed="true"],
+.fh-settings-toggle[aria-expanded="true"] {
+  background: var(--fh-lime);
+  color: var(--fh-ink);
+}
+.fh-auto[aria-pressed="true"] > span {
+  color: var(--fh-ink);
+}
+.fh-settings-toggle {
+  color: var(--fh-lime);
+}
+.fh-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fde68a;
+  box-shadow: 0 0 8px #fbbf24;
+}
+/* Tall glowing capsule. */
+.fh-spin {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #ecfccb;
+  border-radius: 50px;
+  background: radial-gradient(ellipse at 50% 30%, #e4fda5 0%, #a3e635 45%, #4d7c0f 100%);
+  color: var(--fh-ink);
+  box-shadow:
+    inset 0 3px 5px #f7ffd8cc,
+    inset 0 -8px 14px #2f5a0a99,
+    0 6px 18px #000a,
+    0 0 34px #bef26466;
+}
+.fh-spin > span {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.fh-spin[data-active="true"] {
+  animation: fh-glow 1.6s ease-in-out infinite;
+}
+.fh-spin[data-active="true"] > svg {
+  animation: fh-twinkle 0.9s ease-in-out infinite alternate;
+}
+@keyframes fh-glow {
+  50% {
+    box-shadow:
+      inset 0 3px 5px #f7ffd8cc,
+      inset 0 -8px 14px #2f5a0a99,
+      0 6px 18px #000a,
+      0 0 56px #d9ff7acc;
+  }
+}
+@keyframes fh-twinkle {
+  from {
+    opacity: 0.5;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    scale: 1.1;
+  }
+}
+.fh-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  bottom: 124px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #bef26480;
+  border-radius: 20px;
+  background: #091303;
+  box-shadow: 0 12px 35px #000c;
+}
+.fh-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: #f3fbe0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fh-settings button[aria-pressed="true"] {
+  background: #3c6a12;
+}
+.fh-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.fh-console[data-slot-deck="firefly-hollow"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].fh-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.fh-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #bef26466;
+  border-radius: 999px;
+  background: #091303d9;
+  color: #d8eab4;
+  font:
+    700 11px/1.3 "Trebuchet MS",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fh-toast__pill[data-kind="win"] {
+  border-color: #bef264dd;
+  color: #ecfccb;
+}
+[data-sonner-toaster]:has(.fh-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.fh-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+@container (max-width: 340px) {
+  .fh-console {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    column-gap: 8px;
+  }
+  .fh-chips {
+    grid-template-columns: 1fr 1fr 48px 48px;
+    gap: 5px;
+  }
+  .fh-chip strong {
+    font-size: 12px;
+  }
+  .fh-auto > span {
+    font-size: 9px;
+  }
+}
+
+/* Landscape phones: tall board left, dock right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .fh-identity {
+    top: 10px;
+  }
+  .fh-identity h1 {
+    font-size: 20px;
+  }
+  [data-game-view="firefly-hollow"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="firefly-hollow"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .fh-console {
+    max-width: none;
+    grid-template-rows: 46px 70px;
+  }
+  .fh-meter strong {
+    font-size: 16px;
+  }
+  .fh-settings {
+    bottom: 128px;
+  }
+  [data-game-view="firefly-hollow"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 340px - 14px - 12px),
+      calc((100cqh - 58px - 8px - 12px) * 0.8333)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="firefly-hollow"] .fh-console {
+    grid-template-rows: 36px 56px;
+    row-gap: 6px;
+  }
+  [data-game-view="firefly-hollow"] .fh-chips {
+    grid-template-columns: 1.1fr 1.1fr 1fr 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fh-spin[data-active="true"],
+  .fh-spin[data-active="true"] > svg {
+    animation: none;
+  }
+  .fh-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="firefly-hollow"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="firefly-hollow"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="firefly-hollow"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="firefly-hollow"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="firefly-hollow"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="firefly-hollow"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="firefly-hollow"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="firefly-hollow"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="firefly-hollow"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="firefly-hollow"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

@@ -1,0 +1,695 @@
+/* Longship Raiders cabinet: weathered oak, aged bronze, storm-blue glass. Wide 8x4 board with a
+   thumb-centred dock built around a round raider shield.
+   Dock grid (portrait and landscape share it):
+     [ balance            last win ]
+     [ -        bet          +     ]
+     [ turbo ]  ( SHIELD )  [ bonus ]
+     [ auto  ]              [ info  ]  */
+[data-game-view="longship-raiders"] {
+  --ls-bronze: #c58a43;
+  --ls-bronze-hi: #f0c477;
+  --ls-bronze-lo: #6e4a22;
+  --ls-oak: #2a1a0f;
+  --ls-oak-hi: #4a3120;
+  --ls-sea: #12303f;
+  --ls-storm: #8fa3b0;
+  --ls-ink: #f6e8cd;
+  --ls-dock-w: 340px;
+  --ls-spin: 104px;
+  container-type: size;
+  color: var(--ls-ink);
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+}
+.ls-identity {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  right: 120px;
+  z-index: 25;
+  display: grid;
+  gap: 2px;
+  pointer-events: none;
+}
+.ls-identity__brand {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: #e7c98fcc;
+  text-shadow: 0 1px 4px #000;
+}
+.ls-identity h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 4.6cqw, 28px);
+  line-height: 1.05;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ls-ink);
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.ls-identity h1 svg {
+  flex: none;
+  width: 1.5em;
+  height: 0.9em;
+  fill: var(--ls-bronze);
+  stroke: var(--ls-bronze-hi);
+  stroke-width: 0.8;
+}
+.ls-identity h1 span {
+  color: var(--ls-bronze-hi);
+}
+
+/* Sound + Close: same size, same row, never overlapping. */
+[data-game-view="longship-raiders"] [data-realms-game] > button {
+  top: max(14px, env(safe-area-inset-top));
+  right: 64px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1c120bdd;
+}
+[data-game-modal="longship-raiders"] > div:has(> button[aria-label="Close game"]) {
+  top: max(14px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="longship-raiders"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1c120bdd;
+}
+body:has(.bb-close)
+  [data-game-modal="longship-raiders"]
+  > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="longship-raiders"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + dock are one centred group. */
+[data-game-view="longship-raiders"] .realms-playfield {
+  padding: 68px 6px max(14px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="longship-raiders"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="longship-raiders"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+/* Board frame: oak planks bound in bronze, bronze corner brackets. */
+[data-game-view="longship-raiders"] .realms-well {
+  position: relative;
+  padding: 9px !important;
+  margin-inline: auto;
+  border: 2px solid var(--ls-bronze);
+  border-radius: 10px !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  background:
+    repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(0deg, #0000001f 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #4a3120, #2a1a0f 50%, #3b2616) !important;
+  box-shadow:
+    inset 0 0 0 1px #000a,
+    inset 0 2px 0 #f0c47744,
+    0 0 0 1px #000,
+    0 14px 36px #000b !important;
+}
+[data-game-view="longship-raiders"] .realms-well::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border: 0;
+  opacity: 1;
+  background:
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) left top/22px 4px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) left top/4px 22px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) right top/22px 4px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) right top/4px 22px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) left bottom/22px 4px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) left bottom/4px 22px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) right bottom/22px 4px no-repeat,
+    linear-gradient(var(--ls-bronze-hi), var(--ls-bronze)) right bottom/4px 22px no-repeat;
+}
+[data-game-view="longship-raiders"] .realms-well::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px dashed #f0c47755;
+  border-radius: 7px;
+  background: none;
+  opacity: 1;
+}
+/* Board width: full width in portrait, bounded by the height left over by the dock. */
+[data-game-view="longship-raiders"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 30px),
+    860px,
+    calc((100cqh - 68px - 16px - 212px - 14px - 18px) * 2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+/* Symbol cells: storm-blue slate tiles; the artwork is untouched and never scaled. */
+[data-game-view="longship-raiders"] .realms-reel-cell {
+  border: 1px solid #c58a4377 !important;
+  border-radius: 7px !important;
+  background:
+    radial-gradient(ellipse at 50% 0, #3f6b8038, transparent 72%),
+    linear-gradient(160deg, #1b3646, #0b1822 85%) !important;
+  box-shadow:
+    inset 0 1px 0 #cfe1ea1f,
+    inset 0 -2px 6px #0008 !important;
+}
+[data-game-view="longship-raiders"] .realms-reel-cell[data-winning="true"] {
+  border-color: var(--ls-bronze-hi) !important;
+  background: radial-gradient(ellipse, #6d5a2f, #1e2b33) !important;
+  box-shadow:
+    0 0 14px #f0c47799,
+    inset 0 0 12px #f0c47755 !important;
+}
+[data-game-view="longship-raiders"] .realms-reel-cell > div {
+  border-radius: 5px;
+}
+[data-game-view="longship-raiders"] .realms-reel-art {
+  inset: 3%;
+}
+
+/* Dock */
+.ls-console {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ls-spin) minmax(0, 1fr);
+  grid-template-rows: 38px 48px calc(var(--ls-spin) - 4px);
+  grid-template-areas:
+    "ledger ledger ledger"
+    "bet bet bet"
+    "left spin right";
+  column-gap: 10px;
+  row-gap: 8px;
+  width: 100%;
+  max-width: var(--ls-dock-w);
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ls-console::before,
+.ls-console::after {
+  display: none !important;
+}
+.ls-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s,
+    transform 0.1s;
+}
+.ls-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ls-console button:not(:disabled):active {
+  filter: brightness(0.88);
+  transform: scale(0.97);
+}
+.ls-console button:focus-visible {
+  outline: 2px solid var(--ls-bronze-hi);
+  outline-offset: 3px;
+}
+.ls-console strong,
+.ls-console em {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-style: normal;
+}
+
+/* Ledger: two oak plaques with a bronze rule. */
+.ls-ledger {
+  grid-area: ledger;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+.ls-meter {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 10px;
+  border: 1px solid #c58a4366;
+  border-bottom: 2px solid var(--ls-bronze);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #3b2616ee, #1c120bf2);
+  box-shadow: 0 3px 10px #0008;
+}
+.ls-meter[data-meter="win"] {
+  text-align: right;
+}
+.ls-meter > span,
+.ls-bet__value > span {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e0b778;
+}
+.ls-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(14px, 4.4cqw, 19px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.ls-meter[data-winning="true"] strong {
+  color: var(--ls-bronze-hi);
+}
+
+.ls-bet {
+  grid-area: bet;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  gap: 6px;
+}
+.ls-step,
+.ls-bet__value,
+.ls-chip {
+  border: 1px solid #c58a4388;
+  background: linear-gradient(180deg, #3b2616f5, #1c120bf5);
+  color: var(--ls-ink);
+  box-shadow:
+    inset 0 1px 0 #f0c47730,
+    0 4px 12px #0009;
+}
+.ls-step {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #1c120b;
+  background: linear-gradient(180deg, #d9a35a, #8a5d2c);
+  border-color: var(--ls-bronze-hi);
+}
+.ls-bet__value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  border-color: var(--ls-bronze);
+  background: linear-gradient(180deg, #12303f, #0b1d28);
+}
+.ls-bet__value strong {
+  font-size: 17px;
+  line-height: 1;
+  color: #fff;
+}
+
+.ls-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  min-height: 0;
+}
+.ls-side--l {
+  grid-area: left;
+}
+.ls-side--r {
+  grid-area: right;
+}
+.ls-chip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon label"
+    "icon sub";
+  align-items: center;
+  column-gap: 7px;
+  row-gap: 1px;
+  padding: 0 8px;
+  border-radius: 10px;
+  text-align: left;
+}
+.ls-chip > svg {
+  grid-area: icon;
+  color: var(--ls-bronze-hi);
+}
+.ls-chip > span {
+  grid-area: label;
+  align-self: end;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ls-chip > em {
+  grid-area: sub;
+  align-self: start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.ls-chip:not(:has(> em)) > span {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.ls-turbo[aria-pressed="true"],
+.ls-auto[aria-pressed="true"] {
+  background: linear-gradient(180deg, var(--ls-bronze-hi), var(--ls-bronze));
+  color: #1c120b;
+  border-color: #ffe3ae;
+}
+.ls-turbo[aria-pressed="true"] > svg,
+.ls-turbo[aria-pressed="true"] > em,
+.ls-auto[aria-pressed="true"] > svg {
+  color: #1c120b;
+}
+.ls-bonus {
+  border-color: var(--ls-bronze-hi);
+  background: linear-gradient(180deg, #12303f, #0b1d28);
+}
+
+/* SPIN: a round raider shield with a studded bronze rim, oak planks and a boss.
+   idle (bronze) / busy (storm steel, turning rune) / auto (blue, pulsing) / free (sea green). */
+.ls-spin {
+  --ls-boss: #f0c477;
+  --ls-boss-lo: #8a5a22;
+  --ls-plank: #5a3a20;
+  --ls-plank-lo: #2a190c;
+  --ls-glow: #f0c47766;
+  --ls-fg: #1c120b;
+  grid-area: spin;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ls-spin);
+  height: var(--ls-spin);
+  align-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ls-fg);
+  filter: drop-shadow(0 6px 10px #000a) drop-shadow(0 0 14px var(--ls-glow));
+}
+.ls-spin__shield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ls-spin__rim {
+  fill: var(--ls-bronze-lo);
+  stroke: var(--ls-bronze-hi);
+  stroke-width: 2;
+}
+.ls-spin__stud {
+  fill: var(--ls-boss);
+  stroke: #3b2410;
+  stroke-width: 0.8;
+}
+.ls-spin__planks {
+  fill: var(--ls-plank);
+  stroke: var(--ls-plank-lo);
+  stroke-width: 2;
+}
+.ls-spin__seams {
+  fill: none;
+  stroke: var(--ls-plank-lo);
+  stroke-width: 1.4;
+  stroke-opacity: 0.8;
+}
+.ls-spin__boss {
+  fill: var(--ls-boss);
+  stroke: var(--ls-boss-lo);
+  stroke-width: 3;
+}
+.ls-spin__face {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  max-width: 54px;
+  text-align: center;
+}
+.ls-spin__face > span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ls-spin__rune {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ls-spin[data-state="busy"] {
+  --ls-boss: #b9c6cf;
+  --ls-boss-lo: #4e5d68;
+  --ls-glow: #8fa3b055;
+}
+.ls-spin[data-state="busy"] .ls-spin__rune {
+  animation: ls-turn 2.2s linear infinite;
+}
+.ls-spin[data-state="busy"] .ls-spin__face > span {
+  font-size: 10.5px;
+}
+.ls-spin[data-state="auto"] {
+  --ls-boss: #5aa0c2;
+  --ls-boss-lo: #1c4a66;
+  --ls-fg: #f2fbff;
+  --ls-glow: #5aa0c2aa;
+  animation: ls-pulse 1.6s ease-in-out infinite;
+}
+.ls-spin[data-state="auto"] .ls-spin__face > span {
+  font-size: 10px;
+}
+.ls-spin[data-state="free"] {
+  --ls-boss: #66c9a8;
+  --ls-boss-lo: #1e6b55;
+  --ls-glow: #66c9a888;
+}
+.ls-spin[data-state="free"] .ls-spin__face > span {
+  font-size: 10.5px;
+}
+.ls-spin:disabled[data-state="idle"] {
+  filter: grayscale(0.7) drop-shadow(0 4px 8px #000a);
+}
+@keyframes ls-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ls-pulse {
+  50% {
+    filter: drop-shadow(0 6px 10px #000a) drop-shadow(0 0 24px #5aa0c2ee);
+  }
+}
+
+@container (max-width: 420px) {
+  .ls-identity h1 svg {
+    display: none;
+  }
+}
+@container (max-width: 350px) {
+  .ls-console {
+    column-gap: 7px;
+  }
+  .ls-chip {
+    padding: 0 6px;
+    column-gap: 5px;
+  }
+  .ls-chip > span {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+  .ls-chip > em {
+    font-size: 11px;
+  }
+}
+
+/* Large screens: let the board breathe. */
+@container (min-width: 700px) and (min-height: 700px) {
+  [data-game-view="longship-raiders"] {
+    --ls-dock-w: 440px;
+    --ls-spin: 116px;
+  }
+  .ls-console {
+    grid-template-rows: 42px 54px calc(var(--ls-spin) - 4px);
+  }
+  .ls-meter strong {
+    font-size: 22px;
+  }
+  .ls-spin__face > span {
+    font-size: 14px;
+  }
+}
+
+/* Landscape: board left, dock right (thumb side). */
+@container (orientation: landscape) and (max-height: 600px) {
+  [data-game-view="longship-raiders"] {
+    --ls-dock-w: 300px;
+  }
+  .ls-identity {
+    top: 10px;
+  }
+  .ls-identity h1 {
+    font-size: 19px;
+  }
+  [data-game-view="longship-raiders"] .realms-playfield {
+    padding: 56px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="longship-raiders"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) var(--ls-dock-w);
+    grid-template-rows: auto;
+    max-width: 1200px;
+    align-items: center;
+    gap: 14px;
+  }
+  .ls-console {
+    max-width: none;
+    grid-template-rows: 34px 46px calc(var(--ls-spin) - 4px);
+    row-gap: 7px;
+  }
+  .ls-meter strong {
+    font-size: 16px;
+  }
+  [data-game-view="longship-raiders"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - var(--ls-dock-w) - 14px - 18px),
+      calc((100cqh - 56px - 8px - 18px) * 2)
+    ) !important;
+  }
+}
+@container (orientation: landscape) and (max-height: 360px) {
+  [data-game-view="longship-raiders"] {
+    --ls-dock-w: 280px;
+    --ls-spin: 96px;
+  }
+  .ls-console {
+    grid-template-rows: 30px 44px calc(var(--ls-spin) - 4px);
+    row-gap: 5px;
+  }
+  .ls-bet {
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+  }
+  .ls-bet__value > span {
+    display: none;
+  }
+  .ls-meter > span {
+    font-size: 8px;
+  }
+  .ls-meter strong {
+    font-size: 14px;
+  }
+  [data-game-view="longship-raiders"] .realms-playfield {
+    padding-top: 50px;
+  }
+}
+@container (orientation: landscape) and (max-width: 640px) and (max-height: 360px) {
+  [data-game-view="longship-raiders"] {
+    --ls-dock-w: 236px;
+    --ls-spin: 84px;
+  }
+  .ls-spin__face > span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ls-spin[data-state="auto"],
+  .ls-spin[data-state="busy"] .ls-spin__rune {
+    animation: none;
+  }
+  .ls-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="longship-raiders"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="longship-raiders"]
+  [aria-label="Auto Spin Configuration"]
+  > div
+  > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="longship-raiders"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="longship-raiders"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="longship-raiders"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="longship-raiders"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="longship-raiders"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="longship-raiders"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="longship-raiders"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="longship-raiders"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

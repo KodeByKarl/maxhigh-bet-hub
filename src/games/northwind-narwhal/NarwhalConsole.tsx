@@ -1,5 +1,4 @@
-import { realmsAssetBase } from "@/components/maxhigh/realms/theme";
-import { Anchor, Waves, Info, Minus, Plus, Repeat2, Square, Zap } from "lucide-react";
+import { Anchor, Info, Minus, Plus, Repeat2, Square, Zap } from "lucide-react";
 import { formatMoney } from "@/lib/currency";
 import type { SlotControlDeckProps } from "@/components/maxhigh/SlotControlDeck";
 
@@ -106,16 +105,12 @@ export function NarwhalConsole(p: SlotControlDeckProps) {
         >
           <img
             className="nw-spin__art"
-            src={`${realmsAssetBase(p.gameId)}/p1.webp?v=1`}
+            src="/images/controls/realms-full-spin/northwind-narwhal-v1.webp"
             alt=""
             aria-hidden="true"
+            draggable={false}
           />
-          {p.autoSpin && !p.busy ? (
-            <Square size={26} fill="currentColor" />
-          ) : (
-            <Waves size={36} strokeWidth={1.6} />
-          )}
-          <span>{spinLabel}</span>
+          <span className="nw-spin__label">{spinLabel}</span>
         </button>
       </div>
 

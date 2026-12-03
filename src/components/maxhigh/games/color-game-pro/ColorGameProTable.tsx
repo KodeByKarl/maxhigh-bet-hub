@@ -380,49 +380,43 @@ export function ColorGameProTable({
       )}
 
       {/* ── header ─────────────────────────────────────────────── */}
-      <header className="relative z-20 flex shrink-0 items-center justify-between gap-2 px-3 pt-[max(0.55rem,env(safe-area-inset-top))] pr-14 sm:pr-4">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <span className="pro-title truncate text-[1.2rem] font-black tracking-[0.12em] uppercase">
-              {gameName}
-            </span>
-            <span className="pro-badge">PRO · V2</span>
-          </div>
-          <div className="text-[10px] font-semibold tracking-[0.2em] text-cyan-200/60 uppercase">
-            Neon night market · pays {cfg.spots[0]?.payoutMult ?? 5.5}×
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            aria-label={muted ? "Unmute" : "Mute"}
-            onClick={() => {
-              const next = !muted;
-              setMuted(next);
-              setColorGameProMuted(next);
-              if (!next) {
-                unlockColorGameProAudio();
-                playColorGameProSound("click");
-              }
-            }}
-            className="pro-glass grid size-9 place-items-center rounded-full text-cyan-200"
-          >
-            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-          </button>
+      <header className="pro-head relative z-20 shrink-0 px-3 pt-[max(1.1rem,env(safe-area-inset-top))]">
+        <span className="pro-title truncate text-[1.2rem] font-black tracking-[0.12em] uppercase">
+          {gameName}
+        </span>
+        <div className="pro-head-row">
           {balance != null && (
-            <div className="pro-glass pro-balance rounded-2xl px-3 py-1.5 text-base font-bold tabular-nums">
-              ₱{balance.toFixed(2)}
+            <div className="pro-glass pro-balance" aria-label="Balance">
+              <span>Balance</span>
+              <strong className="tabular-nums">₱{balance.toFixed(2)}</strong>
             </div>
           )}
+          <span className="pro-badge">PRO · V2</span>
+        </div>
+        <div className="pro-sub text-[10px] font-semibold tracking-[0.2em] text-cyan-200/60 uppercase">
+          Neon night market · pays {cfg.spots[0]?.payoutMult ?? 5.5}×
         </div>
       </header>
+      <button
+        type="button"
+        aria-label={muted ? "Unmute" : "Mute"}
+        onClick={() => {
+          const next = !muted;
+          setMuted(next);
+          setColorGameProMuted(next);
+          if (!next) {
+            unlockColorGameProAudio();
+            playColorGameProSound("click");
+          }
+        }}
+        className="pro-glass pro-mute"
+      >
+        {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+      </button>
 
       {/* ── stage ──────────────────────────────────────────────── */}
-      <div className="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center px-3 py-1">
-        <div
-          className="relative mx-auto aspect-square shrink-0"
-          style={{ width: "min(92vw, calc(100dvh - 21rem), 27rem)", containerType: "inline-size" }}
-        >
+      <div className="pro-stage relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center px-3 py-1">
+        <div className="pro-wheel relative mx-auto aspect-square shrink-0">
           <div
             className={cn(
               "pro-halo absolute -inset-[14%] rounded-full",
@@ -493,6 +487,8 @@ export function ColorGameProTable({
                   const a = i * slice;
                   const mid = a + slice / 2;
                   const dark = sp.id === "white" || sp.id === "yellow";
+                  // Lower-half slices would read upside-down at rest: turn their text 180deg in place.
+                  const flip = mid > 90 && mid < 270;
                   return (
                     <div key={sp.id}>
                       <div
@@ -506,7 +502,7 @@ export function ColorGameProTable({
                         style={{ transform: `rotate(${mid}deg)` }}
                       >
                         <span
-                          className="absolute left-1/2 top-[14%] -translate-x-1/2 text-[0.72rem] font-black uppercase tracking-[0.12em] sm:text-sm"
+                          className={`absolute left-1/2 top-[14%] -translate-x-1/2 text-[0.72rem] font-black uppercase tracking-[0.12em] sm:text-sm${flip ? " rotate-180" : ""}`}
                           style={{
                             color: dark ? "#0b1020" : "#fff",
                             textShadow: dark
@@ -517,7 +513,7 @@ export function ColorGameProTable({
                           {sp.label}
                         </span>
                         <span
-                          className="absolute left-1/2 top-[25%] -translate-x-1/2 rounded-full px-1.5 text-[0.55rem] font-bold tabular-nums sm:text-[0.65rem]"
+                          className={`absolute left-1/2 top-[25%] -translate-x-1/2 rounded-full px-1.5 text-[0.55rem] font-bold tabular-nums sm:text-[0.65rem]${flip ? " rotate-180" : ""}`}
                           style={{
                             color: dark ? "#0b1020" : "#fff",
                             background: dark ? "rgba(0,0,0,.14)" : "rgba(0,0,0,.28)",
@@ -611,7 +607,7 @@ export function ColorGameProTable({
 
         <div
           className={cn(
-            "mt-2 rounded-full px-5 py-1.5 text-center text-sm font-bold tracking-wide backdrop-blur",
+            "pro-banner mt-2 rounded-full px-5 py-1.5 text-center text-sm font-bold tracking-wide backdrop-blur",
             lastCredit > 0 ? "pro-win-banner" : "pro-glass text-white/85",
           )}
           style={lastCredit > 0 ? { ["--fx" as string]: winHex } : undefined}
@@ -644,7 +640,7 @@ export function ColorGameProTable({
         </div>
       )}
 
-      <div className="pro-dock relative z-20 shrink-0">
+      <div className="pro-dock pro-dockwrap relative z-20 shrink-0">
         <BettingPanel
           cfg={cfg}
           bets={bets}
@@ -667,6 +663,31 @@ export function ColorGameProTable({
 }
 
 const CSS = `
+/* ---- Phone layout ---- */
+.pro-wheel { width: min(92vw, calc(100dvh - 27.5rem), 27rem); container-type: inline-size; }
+.pro-head { display: grid; gap: 5px; padding-right: 0.75rem; }
+.pro-title { max-width: calc(100% - 6.4rem); }
+@media (max-width: 400px) { .pro-title { font-size: 1.08rem !important; letter-spacing: 0.09em !important; } }
+.pro-badge { white-space: nowrap; flex: none; }
+.pro-head-row { display: flex; align-items: center; gap: 8px; }
+.pro-balance { display: inline-flex; align-items: baseline; gap: 8px; padding: 3px 12px; border-radius: 12px; }
+.pro-balance span { font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(165,243,252,.65); }
+.pro-balance strong { font-size: 16px; font-weight: 800; }
+.pro-mute { position: absolute; z-index: 30; right: 66px; top: max(18px, env(safe-area-inset-top)); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 9999px; color: #a5f3fc; }
+.pro-sub { display: none; }
+.pro-banner { max-width: calc(100% - 8px); }
+@media (orientation: portrait) and (max-height: 700px) {
+  .pro-head { padding-top: 0.9rem !important; gap: 3px; }
+  .pro-wheel { margin-top: 1.1rem; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .pro-root { display: grid !important; grid-template-columns: minmax(0, 1fr) 440px; grid-template-rows: auto minmax(0, 1fr); }
+  .pro-head { grid-column: 1; grid-row: 1; padding-right: 1rem; padding-top: 0.8rem !important; }
+  .pro-stage { grid-column: 1; grid-row: 2; padding-bottom: 8px; padding-top: 1.5rem; }
+  .pro-dockwrap { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; border-top: 0; border-left: 1px solid rgba(125,211,252,.28); padding-top: 1.2rem; backdrop-filter: none; }
+  .pro-wheel { width: min(calc(100dvh - 10.5rem), 46vw); }
+  .pro-banner { margin-top: 6px; font-size: 12px; padding-block: 3px; }
+}
 .pro-root { background: #050816; }
 .pro-sky {
   background:

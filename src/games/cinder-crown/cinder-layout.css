@@ -1,0 +1,494 @@
+/* Cinder Crown cabinet: a bottom tab bar with a raised centre.
+   Bet · Bonus · [SPIN, raised and notched into the bar] · Auto · Settings share ONE dark bar. Readout sits above it.
+   Ticket-notched coal tiles on the board. One border on the board. No panel behind the readout. */
+[data-game-view="cinder-crown"] {
+  --cin-fire: #f97316;
+  --cin-fire-hi: #fdba74;
+  --cin-ember: #ffb347;
+  --cin-ink: #1f0a03;
+  container-type: size;
+  color: #fff1e4;
+  font-family: Bahnschrift, "Arial Narrow", "Segoe UI", Arial, sans-serif;
+}
+.cin-identity {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: 16px;
+  right: 130px;
+  z-index: 25;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+.cin-identity__brand {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #f4b48a;
+  text-shadow: 0 1px 4px #000;
+}
+.cin-identity h1 {
+  margin: 0;
+  font-size: clamp(20px, 6.2cqw, 32px);
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff1e4;
+  text-shadow: 0 2px 10px #000;
+  white-space: nowrap;
+}
+.cin-identity h1 span {
+  color: var(--cin-fire);
+}
+/* Sound + Close: same size, same row, no overlap. */
+[data-game-view="cinder-crown"] [data-realms-game] > button {
+  top: max(18px, env(safe-area-inset-top));
+  right: 66px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #1c0a03d9;
+}
+[data-game-modal="cinder-crown"] > div:has(> button[aria-label="Close game"]) {
+  top: max(18px, env(safe-area-inset-top));
+  right: 12px;
+}
+[data-game-modal="cinder-crown"] button[aria-label="Close game"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #1c0a03d9;
+}
+body:has(.bb-close) [data-game-modal="cinder-crown"] > div:has(> button[aria-label="Close game"]),
+body:has(.bb-close) [data-game-modal="cinder-crown"] [data-realms-game] > button {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Board + bar are one group, centred. The board is the biggest thing on screen. */
+[data-game-view="cinder-crown"] .realms-playfield {
+  padding: 74px 6px max(12px, env(safe-area-inset-bottom));
+  align-items: center;
+  justify-content: center;
+}
+[data-game-view="cinder-crown"] .realms-playfield > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+  height: 100%;
+  margin-inline: auto;
+}
+[data-game-view="cinder-crown"] .realms-stage {
+  flex: none;
+  height: auto;
+  min-height: 0;
+}
+/* ONE border: the outer plate. Tiles are flat coals with ticket notches. */
+[data-game-view="cinder-crown"] .realms-well {
+  padding: 4px !important;
+  border: 1px solid #f97316b3;
+  border-radius: 16px !important;
+  clip-path: none !important;
+  background: linear-gradient(170deg, #2c1206f2, #120602f7 60%, #240e05f2) !important;
+  box-shadow:
+    0 14px 40px #000a,
+    0 0 30px #f9731622 !important;
+}
+[data-game-view="cinder-crown"] .realms-well::before,
+[data-game-view="cinder-crown"] .realms-well::after {
+  display: none !important;
+}
+[data-game-view="cinder-crown"] .realms-reel-grid {
+  width: min(
+    calc(100cqw - 20px),
+    600px,
+    calc((100cqh - 74px - 12px - 156px - 12px - 12px) * 1.2)
+  ) !important;
+  max-height: none !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 3px !important;
+}
+[data-game-view="cinder-crown"][data-board="ticket"] [data-gs-board] > * {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  background-color: #1d0c05 !important;
+}
+[data-game-view="cinder-crown"][data-board="ticket"] [data-gs-board] img {
+  scale: 1.04;
+}
+
+/* Readout + bar. */
+.cin-console {
+  position: relative;
+  display: grid;
+  grid-template-rows: 46px 98px;
+  row-gap: 10px;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+}
+.cin-console::before,
+.cin-console::after {
+  display: none !important;
+}
+.cin-console button {
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    filter 0.15s,
+    background 0.15s;
+}
+.cin-console button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cin-console button:not(:disabled):active {
+  filter: brightness(0.88);
+}
+.cin-console button:focus-visible {
+  outline: 2px solid #fff1e4;
+  outline-offset: -3px;
+}
+.cin-console strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cin-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  text-shadow:
+    0 1px 6px #000,
+    0 0 10px #000;
+}
+.cin-meter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  justify-items: center;
+  text-align: center;
+}
+.cin-meter > span,
+.cin-tab > span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e3b89b;
+}
+.cin-meter strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(17px, 5.4cqw, 24px);
+  letter-spacing: -0.01em;
+}
+.cin-meter[data-winning="true"] strong {
+  color: var(--cin-ember);
+}
+.cin-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
+  align-items: end;
+}
+.cin-bar::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70px;
+  border: 1px solid #f9731688;
+  border-radius: 22px;
+  background: #1a0a04f5;
+  box-shadow: 0 6px 18px #000a;
+}
+.cin-tab {
+  position: relative;
+  z-index: 1;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: #fff1e4;
+}
+.cin-tab strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff6ec;
+  padding-inline: 2px;
+}
+.cin-bonus > span {
+  color: var(--cin-fire);
+}
+.cin-auto {
+  font-size: 12px;
+}
+.cin-auto[aria-pressed="true"] {
+  background: var(--cin-fire);
+  color: var(--cin-ink);
+}
+.cin-settings-toggle {
+  color: var(--cin-fire-hi);
+}
+.cin-settings-toggle[aria-expanded="true"] {
+  background: var(--cin-fire);
+  color: var(--cin-ink);
+}
+.cin-settings-toggle[data-turbo="on"]::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cin-ember);
+  box-shadow: 0 0 6px var(--cin-ember);
+}
+/* Raised, notched centre action. */
+.cin-spin {
+  position: relative;
+  z-index: 2;
+  height: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #ffc27a 0%, #f97316 48%, #b4400b 100%);
+  color: var(--cin-ink);
+  box-shadow:
+    0 0 0 6px #120602,
+    inset 0 2px 3px #fff0dccc,
+    inset 0 -6px 12px #6e260788,
+    0 0 30px #f9731666;
+}
+.cin-spin > span {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.cin-spin[data-active="true"] {
+  animation: cin-pulse 1.5s ease-in-out infinite;
+}
+@keyframes cin-pulse {
+  50% {
+    box-shadow:
+      0 0 0 6px #120602,
+      inset 0 2px 3px #fff0dccc,
+      inset 0 -6px 12px #6e260788,
+      0 0 46px #ff9a3ccc;
+  }
+}
+.cin-settings {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  bottom: 84px;
+  width: min(280px, 100%);
+  padding: 8px;
+  border: 1px solid #f9731688;
+  border-radius: 18px;
+  background: #170803;
+  box-shadow: 0 12px 35px #000c;
+}
+.cin-settings button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: #fff1e4;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cin-settings button[aria-pressed="true"] {
+  background: #7a3410;
+}
+.cin-settings strong {
+  margin-left: auto;
+  font-size: 13px;
+}
+.cin-console[data-slot-deck="cinder-crown"] {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Toast: one tiny line above the reels. */
+[data-sonner-toast].cin-toast {
+  display: flex !important;
+  justify-content: center;
+  width: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+.cin-toast__pill {
+  padding: 2px 10px;
+  border: 1px solid #f9731666;
+  border-radius: 6px;
+  background: #170803d9;
+  color: #e7c8b2;
+  font:
+    700 11px/1.3 Bahnschrift,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cin-toast__pill[data-kind="win"] {
+  border-color: #ffb347cc;
+  color: #ffd29a;
+}
+[data-sonner-toaster]:has(.cin-toast) {
+  --offset-top: 10px !important;
+  --mobile-offset-top: 10px !important;
+}
+@media (orientation: portrait) {
+  [data-sonner-toaster]:has(.cin-toast) {
+    --offset-top: 84px !important;
+    --mobile-offset-top: 84px !important;
+  }
+}
+@container (max-width: 340px) {
+  .cin-tab strong {
+    font-size: 13px;
+  }
+}
+
+/* Landscape phones: board left, readout + bar right. */
+@container (orientation: landscape) and (max-height: 600px) {
+  .cin-identity {
+    top: 10px;
+  }
+  .cin-identity h1 {
+    font-size: 21px;
+  }
+  [data-game-view="cinder-crown"] .realms-playfield {
+    padding: 58px 12px max(8px, env(safe-area-inset-bottom));
+  }
+  [data-game-view="cinder-crown"] .realms-playfield > div {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto;
+    max-width: 1000px;
+    align-items: center;
+    gap: 14px;
+  }
+  .cin-console {
+    max-width: none;
+    grid-template-rows: 42px 92px;
+  }
+  .cin-meter strong {
+    font-size: 17px;
+  }
+  .cin-spin {
+    height: 92px;
+  }
+  .cin-settings {
+    bottom: 80px;
+  }
+  [data-game-view="cinder-crown"] .realms-reel-grid {
+    width: min(
+      calc(100cqw - 24px - 340px - 14px - 12px),
+      calc((100cqh - 58px - 8px - 12px) * 1.2)
+    ) !important;
+  }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  [data-game-view="cinder-crown"] .cin-console {
+    grid-template-rows: 34px 78px;
+    row-gap: 6px;
+  }
+  [data-game-view="cinder-crown"] .cin-spin {
+    height: 78px;
+  }
+  [data-game-view="cinder-crown"] .cin-tab {
+    height: 58px;
+  }
+  [data-game-view="cinder-crown"] .cin-bar::before {
+    height: 58px;
+  }
+  [data-game-view="cinder-crown"] .cin-meter strong {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cin-spin[data-active="true"] {
+    animation: none;
+  }
+  .cin-console button {
+    transition: none;
+  }
+}
+
+/* Shared dialogs keep their handlers; keep content scrollable on short screens and Close tappable. */
+[data-game-view="cinder-crown"] [aria-label="Auto Spin Configuration"] > div {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100% - 12px);
+}
+[data-game-view="cinder-crown"] [aria-label="Auto Spin Configuration"] > div > div:nth-child(2) {
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none;
+}
+[data-game-view="cinder-crown"] [aria-label="Auto Spin Configuration"] > div > div:first-child,
+[data-game-view="cinder-crown"] [aria-label="Auto Spin Configuration"] > div > div:last-child {
+  flex-shrink: 0;
+}
+[data-game-view="cinder-crown"] div:has(> h3):has(> .grid.grid-cols-4) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+[data-game-view="cinder-crown"] div:has(> h3) > .grid.grid-cols-4 {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+[data-game-view="cinder-crown"] div:has(> .grid.grid-cols-4) > h3 {
+  padding-right: 40px;
+  font-size: 16px;
+  text-align: left;
+}
+[data-game-view="cinder-crown"] [aria-label="Paytable"] button[aria-label="Close"],
+[data-game-view="cinder-crown"] div:has(> h3) > button[aria-label="Close"] {
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+[data-game-view="cinder-crown"] div:has(> h3) > button[aria-label="Close"] {
+  z-index: 1;
+}

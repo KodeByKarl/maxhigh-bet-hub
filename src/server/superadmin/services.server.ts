@@ -380,6 +380,11 @@ export async function superCreateUser(data: {
   // Account class is decided here, never by the caller: always 'client' unless a developer-signed grant names this username.
   const accountClass = await resolveNewAccountClass(username);
   const passwordHash = await hash(data.password, 10);
+  const openingBalance = data.balance ?? 0;
+  if (!Number.isFinite(openingBalance) || openingBalance < 0) {
+    throw new Error("Invalid initial balance");
+  }
+  const { writeLedgerDelta } = await import("../wallet.server");
   try {
     await db.transaction(async (tx) => {
       if (countsTowardCap(data.role, accountClass))
@@ -387,18 +392,29 @@ export async function superCreateUser(data: {
           actor,
           attempt: `superCreateUser @${username} (${data.role})`,
         });
+      // Always start at 0; any opening chips are an explicit, ledgered credit.
       await tx.insert(users).values({
         id,
         publicUserId,
         email,
         username,
         passwordHash,
-        balance: money(data.balance ?? 0),
+        balance: money(0),
         role: data.role,
         accountClass,
         displayName: data.displayName?.trim() || null,
         parentAgentId,
       });
+      if (openingBalance > 0) {
+        await writeLedgerDelta(tx, {
+          userId: id,
+          username,
+          delta: openingBalance,
+          type: "adjust",
+          game: "ChipTransfer",
+          note: `Opening balance from @${actor.username}`,
+        });
+      }
     });
   } catch (e) {
     if (e instanceof ClientLimitError) {

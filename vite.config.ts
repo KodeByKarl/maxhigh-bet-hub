@@ -15,6 +15,13 @@ const nitroOptions = {
 
 export default defineConfig({
   vite: {
+    // Keep the app's optimized React modules separate from standalone previews.
+    cacheDir: "node_modules/.vite/maxhigh-app",
+    optimizeDeps: {
+      // Scan the application rather than generated audit/preview HTML files.
+      entries: ["src/router.tsx"],
+      include: ["@radix-ui/react-dropdown-menu"],
+    },
     resolve: {
       tsconfigPaths: true,
     },
@@ -22,6 +29,10 @@ export default defineConfig({
       host: "0.0.0.0",
       port: 8080,
       strictPort: false,
+      watch: {
+        // Generated QA and release trees can starve source reads on Windows.
+        ignored: ["**/output/**", "**/audit/**", "**/.output/**", "**/deploy/releases/**"],
+      },
     },
   },
   tanstackStart: {

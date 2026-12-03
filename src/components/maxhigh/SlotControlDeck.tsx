@@ -6,20 +6,6 @@ import { SteamforgeConsole } from "@/games/steamforge-express/SteamforgeConsole"
 import { StagConsole } from "@/games/stag-spirit-glade/StagConsole";
 import { SnowglobeConsole } from "@/games/snowglobe-sorcery/SnowglobeConsole";
 import { ShogunConsole } from "@/games/shogun-sakura/ShogunConsole";
-import { SaturnConsole } from "@/games/saturn-rings/SaturnConsole";
-import { SalamanderConsole } from "@/games/salamander-sun/SalamanderConsole";
-import { RocketConsole } from "@/games/rocket-rendezvous/RocketConsole";
-import { ParlorConsole } from "@/games/potion-parlor/ParlorConsole";
-import { PrismConsole } from "@/games/polar-prism/PrismConsole";
-import { PeacockConsole } from "@/games/persian-peacock/PeacockConsole";
-import { OrchidConsole } from "@/games/orchid-oasis/OrchidConsole";
-import { OracleConsole } from "@/games/obsidian-oracle/OracleConsole";
-import { NarwhalConsole } from "@/games/northwind-narwhal/NarwhalConsole";
-import { NebulaConsole } from "@/games/nebula-nomads/NebulaConsole";
-import { MoonwellConsole } from "@/games/moonwell-mysteries/MoonwellConsole";
-import { MonsoonConsole } from "@/games/monsoon-grove/MonsoonConsole";
-import { MeadowConsole } from "@/games/monarch-meadow/MeadowConsole";
-import { MagmaConsole } from "@/games/magma-anvil/MagmaConsole";
 import type { CSSProperties } from "react";
 import {
   Flower2,
@@ -43,6 +29,39 @@ import "./slot-control-deck.css";
 import "./slot-control-realms.css";
 import { SirensConsole } from "@/games/sirens-lagoon/SirensConsole";
 import { TideNavigation } from "@/games/tidecaller-hoard/TideNavigation";
+import { AtelierConsole } from "@/games/alchemist-atelier/AtelierConsole";
+import { AshfallConsole } from "@/games/ashfall-citadel/AshfallConsole";
+import { AsteroidConsole } from "@/games/asteroid-miners/AsteroidConsole";
+import { BabylonConsole } from "@/games/babylon-gardens/BabylonConsole";
+import { BrassConsole } from "@/games/brass-zeppelin/BrassConsole";
+import { CanopyConsole } from "@/games/canopy-kingdom/CanopyConsole";
+import { CelticConsole } from "@/games/celtic-clover-court/CelticConsole";
+import { CinderConsole } from "@/games/cinder-crown/CinderConsole";
+import { ConstellationConsole } from "@/games/constellation-keep/ConstellationConsole";
+import { KoiConsole } from "@/games/cosmic-koi/KoiConsole";
+import { CraneConsole } from "@/games/crane-pavilion/CraneConsole";
+import { FireflyConsole } from "@/games/firefly-hollow/FireflyConsole";
+import { ClockworkConsole } from "@/games/clockwork-cache/ClockworkConsole";
+import { FrostConsole } from "@/games/frostbound-fjord/FrostConsole";
+import { GearspringConsole } from "@/games/gearspring-gala/GearspringConsole";
+import { GlyphConsole } from "@/games/glacier-glyphs/GlyphConsole";
+import { HummingbirdConsole } from "@/games/hummingbird-haven/HummingbirdConsole";
+import { HexConsole } from "@/games/hexbound-library/HexConsole";
+import { LongshipConsole } from "@/games/longship-raiders/LongshipConsole";
+import { MagmaConsole } from "@/games/magma-anvil/MagmaConsole";
+import { SaturnConsole } from "@/games/saturn-rings/SaturnConsole";
+import { SalamanderConsole } from "@/games/salamander-sun/SalamanderConsole";
+import { RocketConsole } from "@/games/rocket-rendezvous/RocketConsole";
+import { ParlorConsole } from "@/games/potion-parlor/ParlorConsole";
+import { PrismConsole } from "@/games/polar-prism/PrismConsole";
+import { PeacockConsole } from "@/games/persian-peacock/PeacockConsole";
+import { OrchidConsole } from "@/games/orchid-oasis/OrchidConsole";
+import { OracleConsole } from "@/games/obsidian-oracle/OracleConsole";
+import { NarwhalConsole } from "@/games/northwind-narwhal/NarwhalConsole";
+import { NebulaConsole } from "@/games/nebula-nomads/NebulaConsole";
+import { MoonwellConsole } from "@/games/moonwell-mysteries/MoonwellConsole";
+import { MonsoonConsole } from "@/games/monsoon-grove/MonsoonConsole";
+import { MeadowConsole } from "@/games/monarch-meadow/MeadowConsole";
 
 export type SlotControlDeckProps = {
   gameId: string;
@@ -296,6 +315,24 @@ export function SlotControlDeck(props: SlotControlDeckProps) {
   if (props.gameId === "snowglobe-sorcery") return <SnowglobeConsole {...props} />;
   if (props.gameId === "shogun-sakura") return <ShogunConsole {...props} />;
   if (props.gameId === "saturn-rings") return <SaturnConsole {...props} />;
+  if (props.gameId === "ashfall-citadel") return <AshfallConsole {...props} />;
+  if (props.gameId === "asteroid-miners") return <AsteroidConsole {...props} />;
+  if (props.gameId === "babylon-gardens") return <BabylonConsole {...props} />;
+  if (props.gameId === "brass-zeppelin") return <BrassConsole {...props} />;
+  if (props.gameId === "canopy-kingdom") return <CanopyConsole {...props} />;
+  if (props.gameId === "celtic-clover-court") return <CelticConsole {...props} />;
+  if (props.gameId === "cinder-crown") return <CinderConsole {...props} />;
+  if (props.gameId === "constellation-keep") return <ConstellationConsole {...props} />;
+  if (props.gameId === "cosmic-koi") return <KoiConsole {...props} />;
+  if (props.gameId === "crane-pavilion") return <CraneConsole {...props} />;
+  if (props.gameId === "firefly-hollow") return <FireflyConsole {...props} />;
+  if (props.gameId === "frostbound-fjord") return <FrostConsole {...props} />;
+  if (props.gameId === "gearspring-gala") return <GearspringConsole {...props} />;
+  if (props.gameId === "glacier-glyphs") return <GlyphConsole {...props} />;
+  if (props.gameId === "hexbound-library") return <HexConsole {...props} />;
+  if (props.gameId === "longship-raiders") return <LongshipConsole {...props} />;
+  if (props.gameId === "magma-anvil") return <MagmaConsole {...props} />;
+
   if (props.gameId === "salamander-sun") return <SalamanderConsole {...props} />;
   if (props.gameId === "rocket-rendezvous") return <RocketConsole {...props} />;
   if (props.gameId === "potion-parlor") return <ParlorConsole {...props} />;
@@ -308,7 +345,9 @@ export function SlotControlDeck(props: SlotControlDeckProps) {
   if (props.gameId === "moonwell-mysteries") return <MoonwellConsole {...props} />;
   if (props.gameId === "monsoon-grove") return <MonsoonConsole {...props} />;
   if (props.gameId === "monarch-meadow") return <MeadowConsole {...props} />;
-  if (props.gameId === "magma-anvil") return <MagmaConsole {...props} />;
+  if (props.gameId === "hummingbird-haven") return <HummingbirdConsole {...props} />;
+  if (props.gameId === "clockwork-cache") return <ClockworkConsole {...props} />;
+  if (props.gameId === "alchemist-atelier") return <AtelierConsole {...props} />;
   if (props.gameId === "tidecaller-hoard") return <TideNavigation {...props} />;
   return props.gameId === "sirens-lagoon" ? (
     <SirensConsole {...props} />

@@ -190,6 +190,7 @@ try {
           scroll: document.documentElement.scrollWidth > innerWidth,
           buttons,
           overlaps,
+          fullSpinImage: (() => { const button=document.querySelector('.stg-spin'); const mount=document.querySelector('.stg-spin-mount'); const art=button.querySelector('img'); const style=getComputedStyle(button); const shell=getComputedStyle(mount); return {src:art.currentSrc, button:rect(button), image:rect(art), mount:rect(mount), surface:style.backgroundImage, color:style.backgroundColor, border:style.borderTopWidth, shellSurface:shell.backgroundImage, shellColor:shell.backgroundColor, shellBorder:shell.borderTopWidth}; })(),
           brokenImages: [...document.images]
             .filter((i) => !i.complete || !i.naturalWidth)
             .map((i) => i.src),
@@ -201,6 +202,12 @@ try {
     evidence.push(geometry);
     if (phase !== "before")
       await check(`layout ${name}`, async () => {
+        const full=geometry.fullSpinImage;
+        assert.ok(full.src.includes('/realms-full-spin/'), 'complete enclosure asset required');
+        for(const edge of ['x','y','w','h']) { assert.ok(Math.abs(full.image[edge]-full.button[edge])<1, 'image must cover whole button'); assert.ok(Math.abs(full.button[edge]-full.mount[edge])<1, 'button must cover whole spin enclosure'); }
+        assert.equal(full.surface,'none'); assert.equal(full.shellSurface,'none');
+        assert.equal(full.border,'0px'); assert.equal(full.shellBorder,'0px');
+        assert.equal(full.color,'rgba(0, 0, 0, 0)'); assert.equal(full.shellColor,'rgba(0, 0, 0, 0)');
         assert.equal(geometry.scroll, false);
         assert.deepEqual(geometry.brokenImages, []);
         assert.deepEqual(geometry.overlaps, []);
